@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Player : MonoBehaviour
+public class Player : MonoBehaviour, IDamagable
 {
     [SerializeField] private readonly int MinHealth = 0;
     [SerializeField] private readonly int MaxHealth = 100; 
@@ -12,9 +12,8 @@ public class Player : MonoBehaviour
         _health = new Health(MinHealth, MaxHealth);
     }
 
-    public void TakeDamage(int damage)
+    public bool TryTakeDamage(int damage)
     {
-        _health.TryTakeDamage(damage);
-        Debug.Log($"Получен урон. Сейчас здоровье: {_health.GetValue()}");
+        return _health.TryTakeDamage(damage);
     }
 }
