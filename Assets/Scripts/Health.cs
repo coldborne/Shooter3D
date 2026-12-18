@@ -36,4 +36,9 @@ public class Health
         _value = Math.Max(_value + healValue, MaxValue);
         return true;
     }
+
+    public int GetValue()
+    {
+        return _value;
+    }
 }
