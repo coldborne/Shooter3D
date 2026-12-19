@@ -6,6 +6,7 @@ using UnityEngine;
 public class Player : MonoBehaviour, IDamagable
 {
     [SerializeField] private InputReader _inputReader;
+    [SerializeField] private Weapon _weapon;
 
     [SerializeField] private int _minHealth = 0;
     [SerializeField] private int _maxHealth = 100;
@@ -30,6 +31,7 @@ public class Player : MonoBehaviour, IDamagable
         _health.Died += Die;
         _inputReader.MoveDirectionChanged += SetMoveDirection;
         _inputReader.LookDeltaReceived += Turn;
+        _inputReader.AttackButtonPressed += Shoot;
     }
 
     private void OnDisable()
@@ -37,6 +39,7 @@ public class Player : MonoBehaviour, IDamagable
         _health.Died -= Die;
         _inputReader.MoveDirectionChanged -= SetMoveDirection;
         _inputReader.LookDeltaReceived -= Turn;
+        _inputReader.AttackButtonPressed -= Shoot;
     }
 
     private void Update()
@@ -58,6 +61,11 @@ public class Player : MonoBehaviour, IDamagable
     private void Turn(Vector2 lookDelta)
     {
         _rotator.Rotate(lookDelta.x * _lookSensitivity);
+    }
+
+    private void Shoot()
+    {
+        _weapon.TryShoot();
     }
 
     private void Die()
