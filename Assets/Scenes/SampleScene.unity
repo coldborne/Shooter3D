@@ -393,7 +393,7 @@ GameObject:
   m_Component:
   - component: {fileID: 818203656}
   m_Layer: 0
-  m_Name: ProjectileSpawnPoint
+  m_Name: Projectile Spawn Point
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -648,7 +648,7 @@ GameObject:
   - component: {fileID: 1550315992}
   - component: {fileID: 1550315993}
   m_Layer: 0
-  m_Name: ProjectileSpawner
+  m_Name: Projectile Spawner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
