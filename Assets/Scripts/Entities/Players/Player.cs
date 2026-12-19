@@ -8,6 +8,7 @@ public class Player : MonoBehaviour, IDamagable
 {
     [SerializeField] private InputReader _inputReader;
     [SerializeField] private Weapon _weapon;
+    [SerializeField] private Camera _camera;
 
     [SerializeField] private int _minHealth = 0;
     [SerializeField] private int _maxHealth = 100;
@@ -27,6 +28,7 @@ public class Player : MonoBehaviour, IDamagable
     public int Health => _health.Value;
     public int MaxHealth => _health.Max;
     public Weapon Weapon => _weapon;
+    public Camera Camera => _camera;
     public Appearance Appearance => _appearance;
 
     private void Awake()

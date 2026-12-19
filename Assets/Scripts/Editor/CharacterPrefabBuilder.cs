@@ -232,7 +232,7 @@ public static class CharacterPrefabBuilder
         cameraObject.transform.SetParent(player.transform, false);
         cameraObject.transform.localPosition = CameraPosition;
         cameraObject.transform.localRotation = Quaternion.Euler(CameraRotation);
-        cameraObject.AddComponent<Camera>();
+        Camera mainCamera = cameraObject.AddComponent<Camera>();
         cameraObject.AddComponent<AudioListener>();
         cameraObject.tag = MainCameraTag;
 
@@ -241,6 +241,7 @@ public static class CharacterPrefabBuilder
         SetupAppearance(appearance, look, faceSet, body, weapon);
         SetReference(playerComponent, "_weapon", weapon);
         SetReference(playerComponent, "_inputReader", inputReader);
+        SetReference(playerComponent, "_camera", mainCamera);
         SetupInput(inputReader);
 
         LayerChanger.SetLayer(player, layer);

@@ -40,8 +40,17 @@ public class Game : MonoBehaviour
     private void EndGame()
     {
         PlayTime = Time.time - _startTime;
+        DetachCamera();
         _player.gameObject.SetActive(false);
         Time.timeScale = PausedTimeScale;
         Ended?.Invoke();
+    }
+
+    private void DetachCamera()
+    {
+        if (_player.Camera != null)
+        {
+            _player.Camera.transform.SetParent(null, true);
+        }
     }
 }
