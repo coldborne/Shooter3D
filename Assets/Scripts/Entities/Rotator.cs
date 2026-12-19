@@ -6,7 +6,7 @@ public class Rotator : MonoBehaviour
 
     public void Rotate(float angle)
     {
-        transform.Rotate(Vector3.up, angle, Space.World);
+        transform.Rotate(Vector3.up, angle * _speed, Space.World);
     }
 
     public void RotateTowards(Vector3 direction)
