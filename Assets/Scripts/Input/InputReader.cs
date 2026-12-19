@@ -18,6 +18,7 @@ public class InputReader : MonoBehaviour
     {
         ReadPointer();
         ReadMoveDirection();
+        ReadLookDelta();
     }
 
     private void OnEnable()
