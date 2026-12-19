@@ -29,7 +29,6 @@ public static class CharacterPrefabBuilder
     private const string LookConfigsFolder = "Looks";
 
     private const string PlayerProjectilePath = PrefabsPath + "/" + ProjectilePrefabsFolder + "/Player Projectile.prefab";
-    private const string EnemyProjectilePath = PrefabsPath + "/" + ProjectilePrefabsFolder + "/Enemy Projectile.prefab";
 
     private const string PlayerLayerName = "Player";
     private const string EnemyLayerName = "Enemy";
@@ -55,7 +54,36 @@ public static class CharacterPrefabBuilder
     private const float PortraitNearClip = 0.05f;
     private const float PortraitFarClip = 3f;
     private const float PortraitDepth = -10f;
-    private const string ProjectileTitle = "Злость";
+    private const string EmotionConfigsFolder = "Emotions";
+    private const float ImpactHearingDistance = 35f;
+    private const float WeaponHearingDistance = 40f;
+    private const float FootstepsHearingDistance = 20f;
+    private const float PlayerFootstepsVolume = 0.6f;
+    private const string EmotionPrefabsFolder = "Emotions";
+    private const string ProjectileModelsPath = ModelsPath + "/Projectiles";
+    private const string EmojiIconsPath = "Assets/Resources/Sprites/Icons/Emoji";
+    private const string EmotionActionPrefix = "Emotion ";
+    private const string PlayerProjectileLayerName = "Player Projectile";
+    private const string EnemyProjectileLayerName = "Enemy Projectile";
+
+    private static readonly EmotionData[] Emotions =
+    {
+        new EmotionData("Anger", "Злость", "Attack/mdl_emoji_anger", 30, false),
+        new EmotionData("Sadness", "Грусть", "Attack/mdl_emoji_sadness", 20, false),
+        new EmotionData("Fear", "Страх", "Attack/mdl_emoji_fear", 15, false),
+        new EmotionData("Disgust", "Отвращение", "Attack/mdl_emoji_disgust", 25, false),
+        new EmotionData("Annoyance", "Раздражение", "Attack/mdl_emoji_annoyance", 18, false),
+        new EmotionData("Mockery", "Насмешка", "Attack/mdl_emoji_mockery", 22, false),
+        new EmotionData("Joy", "Радость", "Heal/mdl_emoji_joy", 15, true),
+        new EmotionData("Love", "Любовь", "Heal/mdl_emoji_love", 30, true),
+        new EmotionData("Calm", "Спокойствие", "Heal/mdl_emoji_calm", 10, true),
+        new EmotionData("Laugh", "Смех", "Heal/mdl_emoji_laugh", 20, true),
+        new EmotionData("Gratitude", "Благодарность", "Heal/mdl_emoji_gratitude", 15, true),
+        new EmotionData("Hug", "Объятия", "Heal/mdl_emoji_hug", 25, true),
+    };
+
+    private static readonly string[] PlayerEmotionNames = { "Anger", "Sadness", "Fear", "Joy" };
+    private static readonly string[] EnemyEmotionNames = { "Anger", "Sadness", "Fear", "Disgust", "Joy", "Love" };
 
     private static readonly WeaponData[] Weapons =
     {
@@ -100,12 +128,13 @@ public static class CharacterPrefabBuilder
             return;
         }
 
-        Projectile playerProjectile = AssetDatabase.LoadAssetAtPath<Projectile>(PlayerProjectilePath);
-        Projectile enemyProjectile = AssetDatabase.LoadAssetAtPath<Projectile>(EnemyProjectilePath);
+        int playerProjectileLayer = LayerMask.NameToLayer(PlayerProjectileLayerName);
+        int enemyProjectileLayer = LayerMask.NameToLayer(EnemyProjectileLayerName);
+        Projectile projectileTemplate = AssetDatabase.LoadAssetAtPath<Projectile>(PlayerProjectilePath);
 
-        if (playerProjectile == null || enemyProjectile == null)
+        if (projectileTemplate == null || playerProjectileLayer < 0 || enemyProjectileLayer < 0)
         {
-            Debug.LogError($"Projectile prefabs not found: {PlayerProjectilePath}, {EnemyProjectilePath}");
+            Debug.LogError($"Projectile template {PlayerProjectilePath} and layers {PlayerProjectileLayerName}, {EnemyProjectileLayerName} are required");
             return;
         }
 
@@ -114,19 +143,24 @@ public static class CharacterPrefabBuilder
         CreateFolder(ConfigsPath, LookConfigsFolder);
         CreateFolder(PrefabsPath, CharacterPrefabsFolder);
         CreateFolder(PrefabsPath, WeaponPrefabsFolder);
+        CreateFolder(ConfigsPath, EmotionConfigsFolder);
+        CreateFolder($"{PrefabsPath}/{ProjectilePrefabsFolder}", EmotionPrefabsFolder);
 
         WeaponConfig[] weaponConfigs = CreateWeaponConfigs();
         CharacterLook[] looks = CreateLooks();
         FaceSet faceSet = CreateFaceSet();
-        CreateCatalog(weaponConfigs, looks);
+        Catalog catalog = CreateCatalog(weaponConfigs, looks);
+        Emotion[] emotions = CreateEmotions(projectileTemplate);
         AssetDatabase.SaveAssets();
 
-        SetupProjectile(playerProjectile);
-        SetupProjectile(enemyProjectile);
-        GameObject[] weaponPrefabs = BuildWeaponPrefabs(weaponConfigs, playerProjectile);
+        Emotion[] playerEmotions = PickEmotions(emotions, PlayerEmotionNames);
+        Emotion[] enemyEmotions = PickEmotions(emotions, EnemyEmotionNames);
+        GameObject[] weaponPrefabs = BuildWeaponPrefabs(weaponConfigs, playerEmotions[0], playerProjectileLayer);
 
-        BuildPlayer(looks[PlayerLookIndex], faceSet, weaponPrefabs[PlayerWeaponIndex], playerLayer);
-        BuildEnemy(looks[EnemyLookIndex], faceSet, weaponPrefabs[EnemyWeaponIndex], enemyProjectile, enemyLayer);
+        BuildPlayer(looks[PlayerLookIndex], faceSet, weaponPrefabs[PlayerWeaponIndex], playerEmotions,
+            playerLayer, playerProjectileLayer);
+        BuildEnemy(looks[EnemyLookIndex], faceSet, weaponPrefabs[EnemyWeaponIndex], catalog, enemyEmotions,
+            enemyLayer, enemyProjectileLayer, playerProjectileLayer);
 
         AssetDatabase.SaveAssets();
         Debug.Log("Character prefabs are built");
@@ -205,16 +239,121 @@ public static class CharacterPrefabBuilder
         return faceSet;
     }
 
-    private static void CreateCatalog(WeaponConfig[] weaponConfigs, CharacterLook[] looks)
+    private static Catalog CreateCatalog(WeaponConfig[] weaponConfigs, CharacterLook[] looks)
     {
         Catalog catalog = LoadOrCreate<Catalog>($"{ConfigsPath}/Catalog.asset");
         SerializedObject settings = new SerializedObject(catalog);
         FillList(settings.FindProperty("_weapons"), weaponConfigs);
         FillList(settings.FindProperty("_looks"), looks);
         settings.ApplyModifiedPropertiesWithoutUndo();
+        return catalog;
     }
 
-    private static void BuildPlayer(CharacterLook look, FaceSet faceSet, GameObject weaponPrefab, int layer)
+    private static Emotion[] CreateEmotions(Projectile template)
+    {
+        Emotion[] emotions = new Emotion[Emotions.Length];
+
+        for (int emotionIndex = 0; emotionIndex < Emotions.Length; emotionIndex++)
+        {
+            EmotionData data = Emotions[emotionIndex];
+            Projectile projectile = BuildProjectile(template, data);
+            Emotion emotion = LoadOrCreate<Emotion>($"{ConfigsPath}/{EmotionConfigsFolder}/{data.FileName}.asset");
+
+            SerializedObject settings = new SerializedObject(emotion);
+            settings.FindProperty("_title").stringValue = data.Title;
+            settings.FindProperty("_icon").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>($"{EmojiIconsPath}/{data.FileName}.png");
+            settings.FindProperty("_projectile").objectReferenceValue = projectile;
+            settings.FindProperty("_amount").intValue = data.Amount;
+            settings.FindProperty("_isHealing").boolValue = data.IsHealing;
+            settings.FindProperty("_shotSound").objectReferenceValue = AudioBuilder.LoadEmotionClip(data.FileName, "Shot");
+            settings.FindProperty("_hitSound").objectReferenceValue = AudioBuilder.LoadEmotionClip(data.FileName, "Hit");
+            settings.ApplyModifiedPropertiesWithoutUndo();
+
+            emotions[emotionIndex] = emotion;
+        }
+
+        return emotions;
+    }
+
+    private static Projectile BuildProjectile(Projectile template, EmotionData data)
+    {
+        GameObject root = new GameObject(data.FileName);
+        root.transform.localScale = template.transform.localScale;
+
+        SphereCollider templateCollider = template.GetComponent<SphereCollider>();
+        SphereCollider sphereCollider = root.AddComponent<SphereCollider>();
+
+        if (templateCollider != null)
+        {
+            sphereCollider.radius = templateCollider.radius;
+            sphereCollider.center = templateCollider.center;
+        }
+
+        Rigidbody templateBody = template.GetComponent<Rigidbody>();
+        Rigidbody body = root.AddComponent<Rigidbody>();
+        body.mass = templateBody.mass;
+        body.useGravity = templateBody.useGravity;
+        body.interpolation = templateBody.interpolation;
+        body.collisionDetectionMode = templateBody.collisionDetectionMode;
+
+        Projectile projectile = root.AddComponent<Projectile>();
+        SerializedObject templateSettings = new SerializedObject(template);
+        SetFloat(projectile, "_lifeTime", templateSettings.FindProperty("_lifeTime").floatValue);
+
+        GameObject model = LoadModel($"{ProjectileModelsPath}/{data.ModelName}.fbx");
+        GameObject instance = model != null
+            ? (GameObject)PrefabUtility.InstantiatePrefab(model, root.transform)
+            : CreateChild(root.transform, "Model", Vector3.zero).gameObject;
+
+        if (template.transform.childCount > 0)
+        {
+            Transform templateModel = template.transform.GetChild(0);
+            instance.transform.localPosition = templateModel.localPosition;
+            instance.transform.localRotation = templateModel.localRotation;
+            instance.transform.localScale = templateModel.localScale;
+        }
+
+        AudioSource audioSource = AudioBuilder.AddSource(root, AudioBuilder.ImpactsGroup, true, ImpactHearingDistance);
+        SerializedObject projectileSettings = new SerializedObject(projectile);
+        projectileSettings.FindProperty("_model").objectReferenceValue = instance;
+        projectileSettings.FindProperty("_audioSource").objectReferenceValue = audioSource;
+        projectileSettings.FindProperty("_surfaceSound").objectReferenceValue = AudioBuilder.LoadClip(AudioBuilder.SurfaceHitPath);
+        projectileSettings.ApplyModifiedPropertiesWithoutUndo();
+
+        string path = $"{PrefabsPath}/{ProjectilePrefabsFolder}/{EmotionPrefabsFolder}/{data.FileName}.prefab";
+        return Save(root, path).GetComponent<Projectile>();
+    }
+
+    private static void AddFootsteps(GameObject character, bool isSpatial, float volume)
+    {
+        AudioSource source = AudioBuilder.AddSource(character, AudioBuilder.FootstepsGroup, isSpatial, FootstepsHearingDistance);
+        source.volume = volume;
+
+        Footsteps footsteps = character.AddComponent<Footsteps>();
+        SerializedObject settings = new SerializedObject(footsteps);
+        settings.FindProperty("_audioSource").objectReferenceValue = source;
+        FillList(settings.FindProperty("_clips"), AudioBuilder.LoadFootsteps());
+        settings.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    private static Emotion[] PickEmotions(Emotion[] emotions, string[] fileNames)
+    {
+        return fileNames
+            .Select(fileName => emotions[System.Array.FindIndex(Emotions, data => data.FileName == fileName)])
+            .ToArray();
+    }
+
+    private static void SetupAmmunition(Weapon weapon, Collider owner, int attackLayer, int healLayer)
+    {
+        SerializedObject settings = new SerializedObject(weapon.GetComponent<Ammunition>());
+        settings.FindProperty("_ownerCollider").objectReferenceValue = owner;
+        settings.FindProperty("_attackLayer").intValue = attackLayer;
+        settings.FindProperty("_healLayer").intValue = healLayer;
+        settings.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    private static void BuildPlayer(CharacterLook look, FaceSet faceSet, GameObject weaponPrefab, Emotion[] emotions,
+        int layer, int projectileLayer)
     {
         GameObject player = new GameObject("Player");
         AddCharacterController(player);
@@ -227,6 +366,16 @@ public static class CharacterPrefabBuilder
 
         Transform body = CreateBody(player.transform, look, faceSet);
         Weapon weapon = AttachWeapon(player.transform, weaponPrefab);
+        SetupAmmunition(weapon, player.GetComponent<CharacterController>(), projectileLayer, projectileLayer);
+        weapon.GetComponent<AudioSource>().spatialBlend = 0f;
+        AddFootsteps(player, false, PlayerFootstepsVolume);
+
+        PlayerHurtSound hurtSound = player.AddComponent<PlayerHurtSound>();
+        SerializedObject hurtSettings = new SerializedObject(hurtSound);
+        hurtSettings.FindProperty("_player").objectReferenceValue = playerComponent;
+        hurtSettings.FindProperty("_audioSource").objectReferenceValue = AudioBuilder.AddSource(player, AudioBuilder.CharactersGroup, false);
+        hurtSettings.FindProperty("_hurtSound").objectReferenceValue = AudioBuilder.LoadClip(AudioBuilder.PlayerHurtPath);
+        hurtSettings.ApplyModifiedPropertiesWithoutUndo();
 
         GameObject cameraObject = new GameObject("Camera");
         cameraObject.transform.SetParent(player.transform, false);
@@ -242,14 +391,19 @@ public static class CharacterPrefabBuilder
         SetReference(playerComponent, "_weapon", weapon);
         SetReference(playerComponent, "_inputReader", inputReader);
         SetReference(playerComponent, "_camera", mainCamera);
-        SetupInput(inputReader);
+
+        SerializedObject playerSettings = new SerializedObject(playerComponent);
+        FillList(playerSettings.FindProperty("_emotions"), emotions);
+        playerSettings.ApplyModifiedPropertiesWithoutUndo();
+
+        SetupInput(inputReader, emotions.Length);
 
         LayerChanger.SetLayer(player, layer);
         Save(player, $"{PrefabsPath}/{CharacterPrefabsFolder}/Player.prefab");
     }
 
-    private static void BuildEnemy(CharacterLook look, FaceSet faceSet, GameObject weaponPrefab,
-        Projectile projectile, int layer)
+    private static void BuildEnemy(CharacterLook look, FaceSet faceSet, GameObject weaponPrefab, Catalog catalog,
+        Emotion[] emotions, int layer, int attackLayer, int healLayer)
     {
         GameObject enemy = new GameObject("Enemy");
         AddCharacterController(enemy);
@@ -269,7 +423,17 @@ public static class CharacterPrefabBuilder
 
         Transform body = CreateBody(enemy.transform, look, faceSet);
         Weapon weapon = AttachWeapon(enemy.transform, weaponPrefab);
-        SetReference(weapon.GetComponent<Ammunition>(), "_prefab", projectile);
+        SetupAmmunition(weapon, enemy.GetComponent<CharacterController>(), attackLayer, healLayer);
+        AddFootsteps(enemy, true, 1f);
+
+        GameObject deathSoundObject = CreateChild(enemy.transform, "Death Sound", new Vector3(0f, EyesHeight, 0f)).gameObject;
+        EnemyDeathSound deathSound = enemy.AddComponent<EnemyDeathSound>();
+        SerializedObject deathSettings = new SerializedObject(deathSound);
+        deathSettings.FindProperty("_enemy").objectReferenceValue = enemyComponent;
+        deathSettings.FindProperty("_audioSource").objectReferenceValue =
+            AudioBuilder.AddSource(deathSoundObject, AudioBuilder.CharactersGroup, true, ImpactHearingDistance);
+        deathSettings.FindProperty("_deathSound").objectReferenceValue = AudioBuilder.LoadClip(AudioBuilder.EnemyDefeatedPath);
+        deathSettings.ApplyModifiedPropertiesWithoutUndo();
 
         Transform eyes = CreateChild(enemy.transform, "Eyes", new Vector3(0f, EyesHeight, 0f));
 
@@ -281,18 +445,14 @@ public static class CharacterPrefabBuilder
 
         SetupAppearance(appearance, look, faceSet, body, weapon);
         SetReference(enemyComponent, "_weapon", weapon);
+        SetReference(enemyComponent, "_catalog", catalog);
+
+        SerializedObject enemySettings = new SerializedObject(enemyComponent);
+        FillList(enemySettings.FindProperty("_chaseSettings._emotions"), emotions);
+        enemySettings.ApplyModifiedPropertiesWithoutUndo();
 
         LayerChanger.SetLayer(enemy, layer);
         Save(enemy, $"{PrefabsPath}/{CharacterPrefabsFolder}/Enemy.prefab");
-    }
-
-    private static void SetupProjectile(Projectile projectile)
-    {
-        SerializedObject settings = new SerializedObject(projectile.GetComponent<Attacker>());
-        settings.FindProperty("_title").stringValue = ProjectileTitle;
-        settings.FindProperty("_icon").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>(HudBuilder.AngerIconPath);
-        settings.ApplyModifiedPropertiesWithoutUndo();
-        EditorUtility.SetDirty(projectile.gameObject);
     }
 
     private static void CreatePortraitCamera(Transform player, int layer)
@@ -336,20 +496,20 @@ public static class CharacterPrefabBuilder
         return body;
     }
 
-    private static GameObject[] BuildWeaponPrefabs(WeaponConfig[] configs, Projectile projectile)
+    private static GameObject[] BuildWeaponPrefabs(WeaponConfig[] configs, Emotion defaultEmotion, int projectileLayer)
     {
         GameObject[] prefabs = new GameObject[configs.Length];
 
         for (int weaponIndex = 0; weaponIndex < configs.Length; weaponIndex++)
         {
-            GameObject weapon = CreateWeapon(configs[weaponIndex], projectile);
+            GameObject weapon = CreateWeapon(configs[weaponIndex], defaultEmotion, projectileLayer);
             prefabs[weaponIndex] = Save(weapon, $"{PrefabsPath}/{WeaponPrefabsFolder}/{Weapons[weaponIndex].FileName}.prefab");
         }
 
         return prefabs;
     }
 
-    private static GameObject CreateWeapon(WeaponConfig config, Projectile projectile)
+    private static GameObject CreateWeapon(WeaponConfig config, Emotion defaultEmotion, int projectileLayer)
     {
         GameObject weaponObject = new GameObject(config.Title);
         Transform modelSocket = CreateChild(weaponObject.transform, "Model Socket", Vector3.zero);
@@ -363,7 +523,10 @@ public static class CharacterPrefabBuilder
         ProjectileSpawner spawner = weaponObject.AddComponent<ProjectileSpawner>();
         Weapon weapon = weaponObject.AddComponent<Weapon>();
 
-        SetReference(ammunition, "_prefab", projectile);
+        SerializedObject ammunitionSettings = new SerializedObject(ammunition);
+        ammunitionSettings.FindProperty("_attackLayer").intValue = projectileLayer;
+        ammunitionSettings.FindProperty("_healLayer").intValue = projectileLayer;
+        ammunitionSettings.ApplyModifiedPropertiesWithoutUndo();
 
         SerializedObject spawnerSettings = new SerializedObject(spawner);
         spawnerSettings.FindProperty("_ammunition").objectReferenceValue = ammunition;
@@ -372,9 +535,18 @@ public static class CharacterPrefabBuilder
 
         SerializedObject weaponSettings = new SerializedObject(weapon);
         weaponSettings.FindProperty("_config").objectReferenceValue = config;
+        weaponSettings.FindProperty("_emotion").objectReferenceValue = defaultEmotion;
         weaponSettings.FindProperty("_modelSocket").objectReferenceValue = modelSocket;
         weaponSettings.FindProperty("_projectileSpawner").objectReferenceValue = spawner;
         weaponSettings.ApplyModifiedPropertiesWithoutUndo();
+
+        WeaponSound weaponSound = weaponObject.AddComponent<WeaponSound>();
+        SerializedObject soundSettings = new SerializedObject(weaponSound);
+        soundSettings.FindProperty("_weapon").objectReferenceValue = weapon;
+        soundSettings.FindProperty("_audioSource").objectReferenceValue =
+            AudioBuilder.AddSource(weaponObject, AudioBuilder.WeaponsGroup, true, WeaponHearingDistance);
+        soundSettings.FindProperty("_reloadSound").objectReferenceValue = AudioBuilder.LoadClip(AudioBuilder.ReloadPath);
+        soundSettings.ApplyModifiedPropertiesWithoutUndo();
 
         return weaponObject;
     }
@@ -413,7 +585,7 @@ public static class CharacterPrefabBuilder
         return prefab;
     }
 
-    private static void SetupInput(InputReader inputReader)
+    private static void SetupInput(InputReader inputReader, int emotionCount)
     {
         InputActionReference[] references = AssetDatabase.LoadAllAssetsAtPath(InputActionsPath)
             .OfType<InputActionReference>()
@@ -423,6 +595,16 @@ public static class CharacterPrefabBuilder
         settings.FindProperty("_moveAction").objectReferenceValue = FindAction(references, MoveActionName);
         settings.FindProperty("_lookAction").objectReferenceValue = FindAction(references, LookActionName);
         settings.FindProperty("_attackAction").objectReferenceValue = FindAction(references, AttackActionName);
+
+        SerializedProperty emotionActions = settings.FindProperty("_emotionActions");
+        emotionActions.arraySize = emotionCount;
+
+        for (int emotionIndex = 0; emotionIndex < emotionCount; emotionIndex++)
+        {
+            emotionActions.GetArrayElementAtIndex(emotionIndex).objectReferenceValue =
+                FindAction(references, EmotionActionPrefix + (emotionIndex + 1));
+        }
+
         settings.ApplyModifiedPropertiesWithoutUndo();
     }
 
@@ -552,6 +734,24 @@ public static class CharacterPrefabBuilder
             FaceName = faceName;
             MinHealthRatio = minHealthRatio;
             SkinTintStrength = skinTintStrength;
+        }
+    }
+
+    private readonly struct EmotionData
+    {
+        public readonly string FileName;
+        public readonly string Title;
+        public readonly string ModelName;
+        public readonly int Amount;
+        public readonly bool IsHealing;
+
+        public EmotionData(string fileName, string title, string modelName, int amount, bool isHealing)
+        {
+            FileName = fileName;
+            Title = title;
+            ModelName = modelName;
+            Amount = amount;
+            IsHealing = isHealing;
         }
     }
 }

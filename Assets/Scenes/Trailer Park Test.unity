@@ -3191,6 +3191,7 @@ MonoBehaviour:
   _moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _lookAction: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _attackAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _emotionActions: []
 --- !u!4 &227958186
 Transform:
   m_ObjectHideFlags: 0
@@ -16567,6 +16568,14 @@ PrefabInstance:
     - target: {fileID: 6517921443043327670, guid: 7e00b18861a6e4d19b39e35060e5de2f, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 6956555118899255622, guid: 7e00b18861a6e4d19b39e35060e5de2f, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6956555118899255622, guid: 7e00b18861a6e4d19b39e35060e5de2f, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7008639755326488743, guid: 7e00b18861a6e4d19b39e35060e5de2f, type: 3}
       propertyPath: m_Name

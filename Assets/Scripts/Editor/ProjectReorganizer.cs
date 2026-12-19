@@ -39,6 +39,7 @@ public static class ProjectReorganizer
     {
         Reorganize();
         bool isHudReady = HudBuilder.PrepareAssets();
+        AudioBuilder.PrepareAssets();
         CharacterPrefabBuilder.Build();
 
         if (isHudReady)

@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cd2aa0694d148d3a332fde66e92f8dd, type: 3}
+  m_Name: Sadness
+  m_EditorClassIdentifier: Assembly-CSharp::Emotion
+  _title: "\u0413\u0440\u0443\u0441\u0442\u044C"
+  _icon: {fileID: 21300000, guid: b242c5e71ea2447e9045bb88e2b38460, type: 3}
+  _projectile: {fileID: 1968275858708311380, guid: fe6ddb6a3753f4ee18bd29793d6aa8ca, type: 3}
+  _amount: 20
+  _isHealing: 0
+  _shotSound: {fileID: 8300000, guid: 5b326d24305546a48f6180d1ac929d09, type: 3}
+  _hitSound: {fileID: 8300000, guid: 275abb342d7c4d27840dd3df93fa6b53, type: 3}

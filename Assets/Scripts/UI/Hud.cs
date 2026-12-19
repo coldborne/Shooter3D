@@ -13,6 +13,7 @@ public class Hud : MonoBehaviour
     [SerializeField] private AmmoView _ammoView;
     [SerializeField] private ScoreView _scoreView;
     [SerializeField] private HitIndicator _hitIndicator;
+    [SerializeField] private EmotionBar _emotionBar;
     [SerializeField] private DefeatView _defeatView;
 
     private void Start()
@@ -21,6 +22,7 @@ public class Hud : MonoBehaviour
         _ammoView.Init(_player.Weapon);
         _scoreView.Init(_scoreCounter);
         _hitIndicator.Init(_player);
+        _emotionBar.Init(_player);
         _defeatView.Init(_game, _scoreCounter);
 
         _game.Ended += HideGameplay;

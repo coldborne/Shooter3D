@@ -1,0 +1,326 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!241 &24100000
+AudioMixerController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Main
+  m_OutputGroup: {fileID: 0}
+  m_MasterGroup: {fileID: 24300002}
+  m_Snapshots:
+  - {fileID: 24500006}
+  m_StartSnapshot: {fileID: 24500006}
+  m_SuspendThreshold: -80
+  m_EnableSuspend: 1
+  m_UpdateMode: 0
+  m_ExposedParameters:
+  - guid: 4dd377f308654c5f9d3b11ae968124c9
+    name: MasterVolume
+  - guid: f8fa031479f247cd87c9a3133027dc77
+    name: MusicVolume
+  - guid: 4dd565d23ea4474a8edc518de95c07bf
+    name: SfxVolume
+  - guid: 198a71bc0a0a491cbfd2b7650aa9de4f
+    name: UiVolume
+  m_AudioMixerGroupViews:
+  - guids:
+    - cdd8084bd689402d8c70e3fc430d9083
+    - 7b2df11ed73a431a82c6f71d1ab408a1
+    - 660accbb07db4f9ea79a2d8f89afc109
+    - edfbeb89fcf74ddf87434245f14fdbbe
+    - 62b97469a1ba4323872d64f2370babab
+    - 5bdf806c7dc04f918fe677cb7a7c5b11
+    - d9f30764961442bdbc7de83c5535eb7e
+    - 05fa93561842476492b30b443ddd8ea7
+    name: View
+  m_CurrentViewIndex: 0
+  m_TargetSnapshot: {fileID: 24500006}
+--- !u!243 &24300002
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Master
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: cdd8084bd689402d8c70e3fc430d9083
+  m_Children:
+  - {fileID: 24300004}
+  - {fileID: 24300006}
+  - {fileID: 24300016}
+  m_Volume: 4dd377f308654c5f9d3b11ae968124c9
+  m_Pitch: f321fbf013cc4f77bca858d913f101de
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: 24400002}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
+--- !u!244 &24400002
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: feab8725cb4349fbbf1bf1fa11afe8c2
+  m_EffectName: Attenuation
+  m_MixLevel: 7dc4f60cb34049f98bb505537cc50118
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!243 &24300004
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Music
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: 7b2df11ed73a431a82c6f71d1ab408a1
+  m_Children: []
+  m_Volume: f8fa031479f247cd87c9a3133027dc77
+  m_Pitch: 51967e94028f47b4b091ab2495ea0c0d
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: 24400004}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
+--- !u!244 &24400004
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 61f9d2b50da24d3aa7d9446f8d74e86e
+  m_EffectName: Attenuation
+  m_MixLevel: 13bd4a086a064addb7665f27412a5c72
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!243 &24300006
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: SFX
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: 660accbb07db4f9ea79a2d8f89afc109
+  m_Children:
+  - {fileID: 24300008}
+  - {fileID: 24300010}
+  - {fileID: 24300012}
+  - {fileID: 24300014}
+  m_Volume: 4dd565d23ea4474a8edc518de95c07bf
+  m_Pitch: 879a691e9dc4431291c48c14064b63a0
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: 24400006}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
+--- !u!244 &24400006
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 2f350b2913c043d1b8e12ee59adf3c4b
+  m_EffectName: Attenuation
+  m_MixLevel: 7206024b7ec7492a80eeecb8daba44e6
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!243 &24300008
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Weapons
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: edfbeb89fcf74ddf87434245f14fdbbe
+  m_Children: []
+  m_Volume: 8d237f5d3be646c29978549bb0b8a26e
+  m_Pitch: 42e55a661f394e06b27352a1f0f3ab6b
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: 24400008}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
+--- !u!244 &24400008
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 4eabeec3b7a249fb8a44dbc2a50fd54c
+  m_EffectName: Attenuation
+  m_MixLevel: 0ea3b4318dd1477ab896601ef3e909d2
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!243 &24300010
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Impacts
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: 62b97469a1ba4323872d64f2370babab
+  m_Children: []
+  m_Volume: 4a0807a36ad64e05a8932d8fb0c847ec
+  m_Pitch: 5ea024ad42f04a3e9660ccd4f876d493
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: 24400010}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
+--- !u!244 &24400010
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 22e7dbe59c044e1f9278e0827d852624
+  m_EffectName: Attenuation
+  m_MixLevel: 2c15ef65587b4d18b1e031725f229f71
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!243 &24300012
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Footsteps
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: 5bdf806c7dc04f918fe677cb7a7c5b11
+  m_Children: []
+  m_Volume: aa1e9ac725c04d65abd6cd652a7a7d13
+  m_Pitch: 3185ce8a3c1a4df49b888a73fd99e34e
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: 24400012}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
+--- !u!244 &24400012
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: a8c66c11201e49be86e77666bbc2a36a
+  m_EffectName: Attenuation
+  m_MixLevel: 5d39b81cd3644a7ab8c2fbad801543cd
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!243 &24300014
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Characters
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: d9f30764961442bdbc7de83c5535eb7e
+  m_Children: []
+  m_Volume: 7b0e1f54fb0b40d6a7b11c42e34b98d9
+  m_Pitch: f77c9e9eb3ee4481a5f36016b8f86852
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: 24400014}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
+--- !u!244 &24400014
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 700088a489b44650aadaad496a7b3f2f
+  m_EffectName: Attenuation
+  m_MixLevel: 3075f003d4e04ef8ba8dd4c8524161d2
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!243 &24300016
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UI
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: 05fa93561842476492b30b443ddd8ea7
+  m_Children: []
+  m_Volume: 198a71bc0a0a491cbfd2b7650aa9de4f
+  m_Pitch: edf0fb635d884c948f817ffbbe016b9e
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: 24400016}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
+--- !u!244 &24400016
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 7b270deaddc24e05bf2fd8bc28072383
+  m_EffectName: Attenuation
+  m_MixLevel: 67701988552c454d8e9babc758065ca8
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!245 &24500006
+AudioMixerSnapshotController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Snapshot
+  m_AudioMixer: {fileID: 24100000}
+  m_SnapshotID: ca298c89f7514e51b044101f82ee40ff
+  m_FloatValues:
+    f8fa031479f247cd87c9a3133027dc77: -6
+    8d237f5d3be646c29978549bb0b8a26e: -3
+    aa1e9ac725c04d65abd6cd652a7a7d13: -8
+    7b0e1f54fb0b40d6a7b11c42e34b98d9: -2
+    198a71bc0a0a491cbfd2b7650aa9de4f: -4
+  m_TransitionOverrides: {}

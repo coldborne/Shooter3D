@@ -41,6 +41,8 @@ public static class HudBuilder
     private static readonly Vector2 Center = new Vector2(0.5f, 0.5f);
     private static readonly Vector2 TopCenter = new Vector2(0.5f, 1f);
     private static readonly Vector2 LeftMiddle = new Vector2(0f, 0.5f);
+    private static readonly Vector2 BottomCenter = new Vector2(0.5f, 0f);
+    private static readonly Vector2 SlotSize = new Vector2(104f, 124f);
 
     private static readonly Color Plum = Hex("#3B3449");
     private static readonly Color Muted = Hex("#625A75");
@@ -120,6 +122,7 @@ public static class HudBuilder
         HealthView healthView = BuildHealth(gameplay);
         ScoreView scoreView = BuildScore(gameplay);
         AmmoView ammoView = BuildAmmo(gameplay);
+        EmotionBar emotionBar = BuildEmotionBar(gameplay);
         DefeatView defeatView = BuildDefeat(root.transform);
 
         SerializedObject settings = new SerializedObject(hud);
@@ -128,6 +131,7 @@ public static class HudBuilder
         settings.FindProperty("_ammoView").objectReferenceValue = ammoView;
         settings.FindProperty("_scoreView").objectReferenceValue = scoreView;
         settings.FindProperty("_hitIndicator").objectReferenceValue = hitIndicator;
+        settings.FindProperty("_emotionBar").objectReferenceValue = emotionBar;
         settings.FindProperty("_defeatView").objectReferenceValue = defeatView;
         settings.ApplyModifiedPropertiesWithoutUndo();
 
@@ -171,6 +175,11 @@ public static class HudBuilder
             scoreCounter = game.gameObject.AddComponent<ScoreCounter>();
         }
 
+        if (Object.FindFirstObjectByType<MusicPlayer>() == null)
+        {
+            AddMusic(game);
+        }
+
         if (Object.FindFirstObjectByType<EventSystem>() == null)
         {
             new GameObject("Event System", typeof(EventSystem), typeof(InputSystemUIInputModule));
@@ -193,6 +202,21 @@ public static class HudBuilder
         EditorSceneManager.MarkSceneDirty(hud.gameObject.scene);
         Selection.activeObject = hud.gameObject;
         Debug.Log("HUD is added to the scene and linked to Player, Game and ScoreCounter");
+    }
+
+    private static void AddMusic(Game game)
+    {
+        GameObject musicObject = new GameObject("Music");
+        musicObject.transform.SetParent(game.transform, false);
+        MusicPlayer musicPlayer = musicObject.AddComponent<MusicPlayer>();
+
+        SerializedObject settings = new SerializedObject(musicPlayer);
+        settings.FindProperty("_game").objectReferenceValue = game;
+        settings.FindProperty("_musicSource").objectReferenceValue = AudioBuilder.AddSource(musicObject, AudioBuilder.MusicGroup, false);
+        settings.FindProperty("_stingSource").objectReferenceValue = AudioBuilder.AddSource(musicObject, AudioBuilder.MusicGroup, false);
+        settings.FindProperty("_music").objectReferenceValue = AudioBuilder.LoadClip(AudioBuilder.MusicPath);
+        settings.FindProperty("_defeatSound").objectReferenceValue = AudioBuilder.LoadClip(AudioBuilder.DefeatPath);
+        settings.ApplyModifiedProperties();
     }
 
     private static HealthView BuildHealth(Transform parent)
@@ -303,12 +327,54 @@ public static class HudBuilder
 
         SerializedObject settings = new SerializedObject(view);
         settings.FindProperty("_weaponIcon").objectReferenceValue = weaponIcon;
+        settings.FindProperty("_emotionIcon").objectReferenceValue = emoji;
         settings.FindProperty("_titleText").objectReferenceValue = title;
         settings.FindProperty("_countText").objectReferenceValue = count;
         settings.FindProperty("_reloadLabel").objectReferenceValue = reload.gameObject;
         settings.FindProperty("_pipTemplate").objectReferenceValue = pipTemplate;
         settings.ApplyModifiedPropertiesWithoutUndo();
         return view;
+    }
+
+    private static EmotionBar BuildEmotionBar(Transform parent)
+    {
+        RectTransform bar = CreateRect("Emotion Bar", parent, BottomCenter, BottomCenter, new Vector2(0f, 40f), new Vector2(560f, 140f));
+        HorizontalLayoutGroup layout = bar.gameObject.AddComponent<HorizontalLayoutGroup>();
+        layout.spacing = 18f;
+        layout.childAlignment = TextAnchor.LowerCenter;
+        layout.childForceExpandWidth = false;
+        layout.childForceExpandHeight = false;
+        layout.childControlWidth = false;
+        layout.childControlHeight = false;
+        EmotionBar emotionBar = bar.gameObject.AddComponent<EmotionBar>();
+
+        RectTransform slot = CreateRect("Emotion Slot", bar, BottomCenter, BottomCenter, Vector2.zero, SlotSize);
+        slot.pivot = new Vector2(0.5f, 0f);
+        Image frame = CreateImage("Selection Frame", slot, _panel, Hex("#F7B8C9"), Center, Center, Vector2.zero, SlotSize + new Vector2(10f, 10f), true);
+        Image background = CreateImage("Background", slot, _panel, Color.white, Center, Center, Vector2.zero, SlotSize, true);
+        AddShadow(background.gameObject, 5f);
+        Image icon = CreateImage("Icon", background.transform, _anger, Color.white, TopCenter, TopCenter, new Vector2(0f, -12f), new Vector2(62f, 62f), false);
+        icon.preserveAspect = true;
+        TMP_Text title = CreateText("Title", background.transform, "Злость", _black, 16f, Hex("#C2524E"),
+            TextAlignmentOptions.Center, TopCenter, new Vector2(0f, -80f), new Vector2(100f, 26f));
+        Image keyBadge = CreateImage("Key Badge", background.transform, _pill, Plum, TopLeft, TopLeft, new Vector2(-8f, 8f), new Vector2(32f, 32f), true);
+        TMP_Text key = CreateText("Key", keyBadge.transform, "1", _black, 18f, Color.white, TextAlignmentOptions.Center, Center, Vector2.zero, new Vector2(32f, 32f));
+
+        EmotionSlot slotView = slot.gameObject.AddComponent<EmotionSlot>();
+        SerializedObject slotSettings = new SerializedObject(slotView);
+        slotSettings.FindProperty("_background").objectReferenceValue = background;
+        slotSettings.FindProperty("_selectionFrame").objectReferenceValue = frame;
+        slotSettings.FindProperty("_icon").objectReferenceValue = icon;
+        slotSettings.FindProperty("_keyText").objectReferenceValue = key;
+        slotSettings.FindProperty("_titleText").objectReferenceValue = title;
+        slotSettings.ApplyModifiedPropertiesWithoutUndo();
+
+        SerializedObject barSettings = new SerializedObject(emotionBar);
+        barSettings.FindProperty("_slotTemplate").objectReferenceValue = slotView;
+        barSettings.FindProperty("_audioSource").objectReferenceValue = AudioBuilder.AddSource(bar.gameObject, AudioBuilder.UiGroup, false);
+        barSettings.FindProperty("_switchSound").objectReferenceValue = AudioBuilder.LoadClip(AudioBuilder.EmotionSwitchPath);
+        barSettings.ApplyModifiedPropertiesWithoutUndo();
+        return emotionBar;
     }
 
     private static HitIndicator BuildHitIndicator(Transform parent)

@@ -6,6 +6,7 @@ using UnityEngine.UI;
 public class AmmoView : MonoBehaviour
 {
     [SerializeField] private Image _weaponIcon;
+    [SerializeField] private Image _emotionIcon;
     [SerializeField] private TMP_Text _titleText;
     [SerializeField] private TMP_Text _countText;
     [SerializeField] private GameObject _reloadLabel;
@@ -26,10 +27,16 @@ public class AmmoView : MonoBehaviour
         _weapon.AmmoChanged += ShowAmmo;
         _weapon.ReloadStarted += ShowReload;
         _weapon.ReloadFinished += HideReload;
+        _weapon.EmotionChanged += ShowEmotion;
 
         if (_weapon.Config != null)
         {
             ShowWeapon(_weapon.Config);
+        }
+
+        if (_weapon.Emotion != null)
+        {
+            ShowEmotion(_weapon.Emotion);
         }
 
         ShowAmmo(_weapon.AmmoCount, _weapon.MagazineSize);
@@ -47,6 +54,7 @@ public class AmmoView : MonoBehaviour
         _weapon.AmmoChanged -= ShowAmmo;
         _weapon.ReloadStarted -= ShowReload;
         _weapon.ReloadFinished -= HideReload;
+        _weapon.EmotionChanged -= ShowEmotion;
     }
 
     private void ShowWeapon(WeaponConfig config)
@@ -56,6 +64,12 @@ public class AmmoView : MonoBehaviour
         _weaponIcon.enabled = config.Icon != null;
 
         CreatePips(config.MagazineSize);
+    }
+
+    private void ShowEmotion(Emotion emotion)
+    {
+        _emotionIcon.sprite = emotion.Icon;
+        _emotionIcon.enabled = emotion.Icon != null;
     }
 
     private void CreatePips(int count)

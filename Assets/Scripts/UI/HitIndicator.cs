@@ -73,7 +73,7 @@ public class HitIndicator : MonoBehaviour
 
         float radians = index * sectorAngle * Mathf.Deg2Rad;
         _chip.anchoredPosition = new Vector2(Mathf.Sin(radians), Mathf.Cos(radians)) * _chipDistance;
-        _chipTitleText.text = string.Format(_titleFormat, hit.Title, hit.Damage);
+        _chipTitleText.text = string.Format(_titleFormat, hit.Title, hit.Amount);
         _chipDirectionText.text = _directionTitles[index];
         _chipIcon.sprite = hit.Icon;
         _chipIcon.enabled = hit.Icon != null;

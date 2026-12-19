@@ -98,6 +98,10 @@ GameObject:
   - component: {fileID: 7933024338184210016}
   - component: {fileID: 4006376981056080500}
   - component: {fileID: 7529268681370112528}
+  - component: {fileID: 5963696876420905486}
+  - component: {fileID: 2833047020675805931}
+  - component: {fileID: 1991277990443500920}
+  - component: {fileID: 1910671512902148943}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -191,6 +195,11 @@ MonoBehaviour:
   _moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _lookAction: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _attackAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _emotionActions:
+  - {fileID: 2055875722577762609, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  - {fileID: -8269762894623960607, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  - {fileID: -4606674735505322327, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  - {fileID: 3990239995865207568, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!114 &4006376981056080500
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -221,9 +230,248 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   _inputReader: {fileID: 7933024338184210016}
   _weapon: {fileID: 7045475774813548362}
+  _camera: {fileID: 9049718392193387764}
+  _emotions:
+  - {fileID: 11400000, guid: 0218973fab73f473694a039bd74f1772, type: 2}
+  - {fileID: 11400000, guid: 1e77afdc6719141b49f3ea979cf4fa88, type: 2}
+  - {fileID: 11400000, guid: 70b2c9b15152848a99a6aa8d84ffbbed, type: 2}
+  - {fileID: 11400000, guid: e5513623a9f284bf19f5e1ab5e74b083, type: 2}
   _minHealth: 0
   _maxHealth: 100
   _lookSensitivity: 0.15
+--- !u!82 &5963696876420905486
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1412444743975657030}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 24300012, guid: 0cb59d35029d4227824418391013e706, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 0.6
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 0
+  MinDistance: 2
+  MaxDistance: 20
+  Pan2D: 0
+  rolloffMode: 1
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &2833047020675805931
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1412444743975657030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a1624d98abd4513a309eb84015a0ea7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Footsteps
+  _audioSource: {fileID: 5963696876420905486}
+  _clips:
+  - {fileID: 8300000, guid: 0cbd759a17364abaacbc59fb6afc4389, type: 3}
+  - {fileID: 8300000, guid: ff999d76f74b45b19e1af621d0ba4c1c, type: 3}
+  - {fileID: 8300000, guid: 31e1fef1870b432fb1f9e2d4ee64fb70, type: 3}
+  - {fileID: 8300000, guid: 3139e0f8612b409bbd4240579fd8c64a, type: 3}
+  - {fileID: 8300000, guid: 0387e311b755445496d70e242f02feaa, type: 3}
+  - {fileID: 8300000, guid: 3b335b6870d540eaa1c2fafc29a4d6a9, type: 3}
+  _stepDistance: 1.4
+  _minSpeed: 0.3
+  _minPitch: 0.85
+  _maxPitch: 1.15
+--- !u!114 &1991277990443500920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1412444743975657030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0439705dfe104e86a0cd4f35c94f4f2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHurtSound
+  _player: {fileID: 7529268681370112528}
+  _audioSource: {fileID: 1910671512902148943}
+  _hurtSound: {fileID: 8300000, guid: 647a52e71e294f7c98af68ac38d8241a, type: 3}
+--- !u!82 &1910671512902148943
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1412444743975657030}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 24300014, guid: 0cb59d35029d4227824418391013e706, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 0
+  MinDistance: 2
+  MaxDistance: 30
+  Pan2D: 0
+  rolloffMode: 1
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &2917503905296454857
 GameObject:
   m_ObjectHideFlags: 0
@@ -427,10 +675,18 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 788378029902813883, guid: 2cd96d19ae4dc4092965cab5bf6f1609, type: 3}
+      propertyPath: panLevelCustomCurve.m_Curve.Array.data[0].value
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1587330892058637637, guid: 2cd96d19ae4dc4092965cab5bf6f1609, type: 3}
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 2352078106648600512, guid: 2cd96d19ae4dc4092965cab5bf6f1609, type: 3}
+      propertyPath: _ownerCollider
+      value: 
+      objectReference: {fileID: 4037214934150087615}
     - target: {fileID: 4346930123438168167, guid: 2cd96d19ae4dc4092965cab5bf6f1609, type: 3}
       propertyPath: m_Name
       value: Weapon

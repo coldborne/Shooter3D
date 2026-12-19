@@ -90,7 +90,10 @@ public class ChaseState : IState
 
         if (Vector3.Angle(_transform.forward, horizontalToTarget) <= _settings.AimAngle)
         {
-            _weapon.TryShoot();
+            if (_weapon.TryShoot())
+            {
+                _weapon.SetEmotion(_settings.GetRandomEmotion());
+            }
         }
     }
 

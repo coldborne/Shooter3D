@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cd2aa0694d148d3a332fde66e92f8dd, type: 3}
+  m_Name: Anger
+  m_EditorClassIdentifier: Assembly-CSharp::Emotion
+  _title: "\u0417\u043B\u043E\u0441\u0442\u044C"
+  _icon: {fileID: 21300000, guid: 721d6e6c10404bd99be5d029afc3bce9, type: 3}
+  _projectile: {fileID: 8610253875281795777, guid: 4cac70ff6b9d742d5847e96637f6dcf5, type: 3}
+  _amount: 30
+  _isHealing: 0
+  _shotSound: {fileID: 8300000, guid: 1af3b3df2aec4f079aff5abf4a9ead9c, type: 3}
+  _hitSound: {fileID: 8300000, guid: 2ae4a3d306394ebc869631784391b3f7, type: 3}

@@ -43,6 +43,8 @@ GameObject:
   - component: {fileID: 598244904991873302}
   - component: {fileID: 6022282075447138542}
   - component: {fileID: 517941509897228822}
+  - component: {fileID: 4204223633537772252}
+  - component: {fileID: 1511606461622345348}
   m_Layer: 0
   m_Name: Brick
   m_TagString: Untagged
@@ -79,7 +81,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf5fc083a9ce243408ec162dd7f7db8d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ammunition
-  _prefab: {fileID: 3491312089729374944, guid: f76e25e201682420ba39a1896cf0d595, type: 3}
+  _ownerCollider: {fileID: 0}
+  _attackLayer: 8
+  _healLayer: 8
   _defaultCapacity: 10
   _maxSize: 50
 --- !u!114 &6022282075447138542
@@ -109,8 +113,121 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
   _config: {fileID: 11400000, guid: 232a53a65be8245c384967068dfb4653, type: 2}
+  _emotion: {fileID: 11400000, guid: 0218973fab73f473694a039bd74f1772, type: 2}
   _modelSocket: {fileID: 6935099593554073701}
   _projectileSpawner: {fileID: 6022282075447138542}
+--- !u!114 &4204223633537772252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2401310119292676356}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01c9da3d487c4de596d51201ce329e15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSound
+  _weapon: {fileID: 517941509897228822}
+  _audioSource: {fileID: 1511606461622345348}
+  _reloadSound: {fileID: 8300000, guid: 49e0953dc66343659cbf76d986dfbb1b, type: 3}
+--- !u!82 &1511606461622345348
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2401310119292676356}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 24300008, guid: 0cb59d35029d4227824418391013e706, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 0
+  MinDistance: 2
+  MaxDistance: 40
+  Pan2D: 0
+  rolloffMode: 1
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &6272641440086616512
 GameObject:
   m_ObjectHideFlags: 0

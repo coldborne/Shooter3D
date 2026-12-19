@@ -5,9 +5,10 @@ using UnityEngine;
 [RequireComponent(typeof(PathFollower))]
 [RequireComponent(typeof(PlayerDetector))]
 [RequireComponent(typeof(Appearance))]
-public class Enemy : MonoBehaviour, IDamagable
+public class Enemy : MonoBehaviour, IDamagable, IHealable
 {
     [SerializeField] private Weapon _weapon;
+    [SerializeField] private Catalog _catalog;
 
     [SerializeField] private int _minHealth = 0;
     [SerializeField] private int _maxHealth = 50;
@@ -55,6 +56,8 @@ public class Enemy : MonoBehaviour, IDamagable
 
     private void Start()
     {
+        EquipRandomWeapon();
+        _weapon.SetEmotion(_chaseSettings.GetRandomEmotion());
         _stateMachine.SetState<PatrolState>();
     }
 
@@ -65,12 +68,22 @@ public class Enemy : MonoBehaviour, IDamagable
 
     public bool TryTakeDamage(Hit hit)
     {
-        return _health.TryTakeDamage(hit.Damage);
+        return _health.TryTakeDamage(hit.Amount);
     }
 
-    public bool Heal(int healValue)
+    public bool TryHeal(Hit hit)
     {
-        return _health.Heal(healValue);
+        return _health.Heal(hit.Amount);
+    }
+
+    private void EquipRandomWeapon()
+    {
+        if (_catalog == null || _catalog.Weapons.Count == 0)
+        {
+            return;
+        }
+
+        _appearance.SetWeapon(_catalog.Weapons[UnityEngine.Random.Range(0, _catalog.Weapons.Count)]);
     }
 
     private void ShowHealth()

@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cd2aa0694d148d3a332fde66e92f8dd, type: 3}
+  m_Name: Calm
+  m_EditorClassIdentifier: Assembly-CSharp::Emotion
+  _title: "\u0421\u043F\u043E\u043A\u043E\u0439\u0441\u0442\u0432\u0438\u0435"
+  _icon: {fileID: 21300000, guid: 36858c27b78d4d48b35e597b02226365, type: 3}
+  _projectile: {fileID: 8455410742468046979, guid: c7337dbec63ff4e3780d6e4df76adecc, type: 3}
+  _amount: 10
+  _isHealing: 1
+  _shotSound: {fileID: 8300000, guid: 79002a781d264b3face7cec4c3134347, type: 3}
+  _hitSound: {fileID: 8300000, guid: c2fad6b4a8ca4ecd8459c4d75ab7a6ff, type: 3}

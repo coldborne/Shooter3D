@@ -7,10 +7,12 @@ public class InputReader : MonoBehaviour
     [SerializeField] private InputActionReference _moveAction;
     [SerializeField] private InputActionReference _lookAction;
     [SerializeField] private InputActionReference _attackAction;
+    [SerializeField] private InputActionReference[] _emotionActions;
 
     public event Action AttackButtonPressed;
     public event Action<Vector2> MoveDirectionChanged;
     public event Action<Vector2> LookDeltaReceived;
+    public event Action<int> EmotionSelected;
 
     private Vector2 _moveDirection;
 
@@ -19,6 +21,7 @@ public class InputReader : MonoBehaviour
         ReadPointer();
         ReadMoveDirection();
         ReadLookDelta();
+        ReadEmotionSelection();
     }
 
     private void OnEnable()
@@ -26,6 +29,11 @@ public class InputReader : MonoBehaviour
         _moveAction.action.Enable();
         _lookAction.action.Enable();
         _attackAction.action.Enable();
+
+        foreach (InputActionReference emotionAction in _emotionActions)
+        {
+            emotionAction.action.Enable();
+        }
     }
 
     private void OnDisable()
@@ -33,6 +41,11 @@ public class InputReader : MonoBehaviour
         _moveAction.action.Disable();
         _lookAction.action.Disable();
         _attackAction.action.Disable();
+
+        foreach (InputActionReference emotionAction in _emotionActions)
+        {
+            emotionAction.action.Disable();
+        }
     }
 
     private void ReadPointer()
@@ -70,6 +83,17 @@ public class InputReader : MonoBehaviour
         if (lookDelta != Vector2.zero)
         {
             LookDeltaReceived?.Invoke(lookDelta);
+        }
+    }
+
+    private void ReadEmotionSelection()
+    {
+        for (int emotionIndex = 0; emotionIndex < _emotionActions.Length; emotionIndex++)
+        {
+            if (_emotionActions[emotionIndex].action.WasPressedThisFrame())
+            {
+                EmotionSelected?.Invoke(emotionIndex);
+            }
         }
     }
 }

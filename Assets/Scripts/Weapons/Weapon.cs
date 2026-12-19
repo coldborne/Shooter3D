@@ -4,6 +4,7 @@ using UnityEngine;
 public class Weapon : MonoBehaviour
 {
     [SerializeField] private WeaponConfig _config;
+    [SerializeField] private Emotion _emotion;
     [SerializeField] private Transform _modelSocket;
     [SerializeField] private ProjectileSpawner _projectileSpawner;
 
@@ -16,8 +17,11 @@ public class Weapon : MonoBehaviour
     public event Action<int, int> AmmoChanged;
     public event Action<float> ReloadStarted;
     public event Action ReloadFinished;
+    public event Action<Emotion> EmotionChanged;
+    public event Action<Emotion> Shot;
 
     public WeaponConfig Config => _config;
+    public Emotion Emotion => _emotion;
     public int AmmoCount => _ammoCount;
     public int MagazineSize => _config != null ? _config.MagazineSize : 0;
     public bool IsReloading => _reloadTimeLeft > 0f;
@@ -75,7 +79,7 @@ public class Weapon : MonoBehaviour
 
     public bool TryShoot()
     {
-        if (_config == null || IsReloading || Time.time < _nextShotTime)
+        if (_config == null || _emotion == null || IsReloading || Time.time < _nextShotTime)
         {
             return false;
         }
@@ -87,7 +91,8 @@ public class Weapon : MonoBehaviour
         }
 
         _nextShotTime = Time.time + _config.Cooldown;
-        _projectileSpawner.Spawn(_config.ProjectileSpeed);
+        _projectileSpawner.Spawn(_config.ProjectileSpeed, _emotion);
+        Shot?.Invoke(_emotion);
         _ammoCount--;
         AmmoChanged?.Invoke(_ammoCount, _config.MagazineSize);
 
@@ -97,6 +102,17 @@ public class Weapon : MonoBehaviour
         }
 
         return true;
+    }
+
+    public void SetEmotion(Emotion emotion)
+    {
+        if (emotion == null || emotion == _emotion)
+        {
+            return;
+        }
+
+        _emotion = emotion;
+        EmotionChanged?.Invoke(emotion);
     }
 
     public void Reload()

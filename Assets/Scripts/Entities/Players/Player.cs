@@ -1,14 +1,16 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Mover))]
 [RequireComponent(typeof(Rotator))]
 [RequireComponent(typeof(Appearance))]
-public class Player : MonoBehaviour, IDamagable
+public class Player : MonoBehaviour, IDamagable, IHealable
 {
     [SerializeField] private InputReader _inputReader;
     [SerializeField] private Weapon _weapon;
     [SerializeField] private Camera _camera;
+    [SerializeField] private Emotion[] _emotions;
 
     [SerializeField] private int _minHealth = 0;
     [SerializeField] private int _maxHealth = 100;
@@ -29,6 +31,7 @@ public class Player : MonoBehaviour, IDamagable
     public int MaxHealth => _health.Max;
     public Weapon Weapon => _weapon;
     public Camera Camera => _camera;
+    public IReadOnlyList<Emotion> Emotions => _emotions;
     public Appearance Appearance => _appearance;
 
     private void Awake()
@@ -46,6 +49,7 @@ public class Player : MonoBehaviour, IDamagable
         _inputReader.MoveDirectionChanged += SetMoveDirection;
         _inputReader.LookDeltaReceived += Turn;
         _inputReader.AttackButtonPressed += Shoot;
+        _inputReader.EmotionSelected += SelectEmotion;
     }
 
     private void OnDisable()
@@ -55,6 +59,12 @@ public class Player : MonoBehaviour, IDamagable
         _inputReader.MoveDirectionChanged -= SetMoveDirection;
         _inputReader.LookDeltaReceived -= Turn;
         _inputReader.AttackButtonPressed -= Shoot;
+        _inputReader.EmotionSelected -= SelectEmotion;
+    }
+
+    private void Start()
+    {
+        SelectEmotion(0);
     }
 
     private void Update()
@@ -64,7 +74,7 @@ public class Player : MonoBehaviour, IDamagable
 
     public bool TryTakeDamage(Hit hit)
     {
-        if (_health.TryTakeDamage(hit.Damage) == false)
+        if (_health.TryTakeDamage(hit.Amount) == false)
         {
             return false;
         }
@@ -73,9 +83,9 @@ public class Player : MonoBehaviour, IDamagable
         return true;
     }
 
-    public bool Heal(int healValue)
+    public bool TryHeal(Hit hit)
     {
-        return _health.Heal(healValue);
+        return _health.Heal(hit.Amount);
     }
 
     private void Move()
@@ -87,6 +97,14 @@ public class Player : MonoBehaviour, IDamagable
     private void Turn(Vector2 lookDelta)
     {
         _rotator.Rotate(lookDelta.x * _lookSensitivity);
+    }
+
+    private void SelectEmotion(int emotionIndex)
+    {
+        if (emotionIndex >= 0 && emotionIndex < _emotions.Length)
+        {
+            _weapon.SetEmotion(_emotions[emotionIndex]);
+        }
     }
 
     private void Shoot()
