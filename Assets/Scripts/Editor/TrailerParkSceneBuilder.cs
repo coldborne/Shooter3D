@@ -13,9 +13,9 @@ public static class TrailerParkSceneBuilder
     private const string ScenePath = ScenesFolderPath + "/" + SceneName + ".unity";
     private const string NavMeshFolderPath = ScenesFolderPath + "/" + SceneName;
     private const string NavMeshAssetPath = NavMeshFolderPath + "/NavMesh-Navigation.asset";
-    private const string AssetsFolderPath = "Assets";
+    private const string ResourcesFolderPath = "Assets/Resources";
     private const string MaterialsFolderName = "Materials";
-    private const string MaterialsRootPath = AssetsFolderPath + "/" + MaterialsFolderName;
+    private const string MaterialsRootPath = ResourcesFolderPath + "/" + MaterialsFolderName;
     private const string TrailerParkMaterialsFolderName = "Trailer Park";
     private const string MaterialsFolderPath = MaterialsRootPath + "/" + TrailerParkMaterialsFolderName;
 
@@ -188,7 +188,7 @@ public static class TrailerParkSceneBuilder
 
     private static void CreateMaterials()
     {
-        CreateFolderIfMissing(AssetsFolderPath, MaterialsFolderName);
+        CreateFolderIfMissing(ResourcesFolderPath, MaterialsFolderName);
         CreateFolderIfMissing(MaterialsRootPath, TrailerParkMaterialsFolderName);
 
         _grass = CreateMaterial("Grass", new Color(0.36f, 0.55f, 0.25f));

@@ -11,4 +11,9 @@ public class ProjectileSpawner : MonoBehaviour
 
         projectile.Init(_spawnPoint.forward * speed);
     }
+
+    public void MoveSpawnPoint(Vector3 localPosition)
+    {
+        _spawnPoint.localPosition = localPosition;
+    }
 }

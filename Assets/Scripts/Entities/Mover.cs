@@ -11,6 +11,8 @@ public class Mover : MonoBehaviour
     private CharacterController _characterController;
     private float _verticalSpeed;
 
+    public float Speed => _speed;
+
     private void Awake()
     {
         _characterController = GetComponent<CharacterController>();

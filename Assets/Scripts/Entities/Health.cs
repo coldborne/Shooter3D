@@ -7,6 +7,7 @@ public class Health
 
     private int _value;
 
+    public event Action Changed;
     public event Action Died;
 
     public Health(int minValue, int maxValue)
@@ -17,6 +18,8 @@ public class Health
         _value = MaxValue;
     }
 
+    public float Ratio => (float)(_value - MinValue) / (MaxValue - MinValue);
+
     public bool TryTakeDamage(int damage)
     {
         if (damage < 0)
@@ -25,6 +28,7 @@ public class Health
         }
 
         _value = Math.Max(_value - damage, MinValue);
+        Changed?.Invoke();
 
         if (_value == MinValue)
         {
@@ -41,7 +45,9 @@ public class Health
             return false;
         }
 
-        _value = Math.Max(_value + healValue, MaxValue);
+        _value = Math.Min(_value + healValue, MaxValue);
+        Changed?.Invoke();
+
         return true;
     }
 

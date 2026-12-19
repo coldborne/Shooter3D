@@ -3,6 +3,7 @@ using UnityEngine;
 
 [RequireComponent(typeof(Mover))]
 [RequireComponent(typeof(Rotator))]
+[RequireComponent(typeof(Appearance))]
 public class Player : MonoBehaviour, IDamagable
 {
     [SerializeField] private InputReader _inputReader;
@@ -14,20 +15,25 @@ public class Player : MonoBehaviour, IDamagable
 
     private Mover _mover;
     private Rotator _rotator;
+    private Appearance _appearance;
     private Health _health;
     private Vector2 _inputDirection;
 
     public event Action Died;
+
+    public float HealthRatio => _health.Ratio;
 
     private void Awake()
     {
         _health = new Health(_minHealth, _maxHealth);
         _mover = GetComponent<Mover>();
         _rotator = GetComponent<Rotator>();
+        _appearance = GetComponent<Appearance>();
     }
 
-    void OnEnable()
+    private void OnEnable()
     {
+        _health.Changed += ShowHealth;
         _health.Died += Die;
         _inputReader.MoveDirectionChanged += SetMoveDirection;
         _inputReader.LookDeltaReceived += Turn;
@@ -36,6 +42,7 @@ public class Player : MonoBehaviour, IDamagable
 
     private void OnDisable()
     {
+        _health.Changed -= ShowHealth;
         _health.Died -= Die;
         _inputReader.MoveDirectionChanged -= SetMoveDirection;
         _inputReader.LookDeltaReceived -= Turn;
@@ -52,6 +59,11 @@ public class Player : MonoBehaviour, IDamagable
         return _health.TryTakeDamage(damage);
     }
 
+    public bool Heal(int healValue)
+    {
+        return _health.Heal(healValue);
+    }
+
     private void Move()
     {
         Vector3 direction = transform.right * _inputDirection.x + transform.forward * _inputDirection.y;
@@ -66,6 +78,11 @@ public class Player : MonoBehaviour, IDamagable
     private void Shoot()
     {
         _weapon.TryShoot();
+    }
+
+    private void ShowHealth()
+    {
+        _appearance.ShowHealth(_health.Ratio);
     }
 
     private void Die()

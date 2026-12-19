@@ -1,0 +1,16 @@
+using System;
+using UnityEngine;
+
+[Serializable]
+public class ChaseSettings
+{
+    [SerializeField] private float _attackDistance = 12f;
+    [SerializeField] private float _aimAngle = 10f;
+    [SerializeField] private float _loseSightTime = 3f;
+    [SerializeField] private float _repathInterval = 0.25f;
+
+    public float AttackDistance => _attackDistance;
+    public float AimAngle => _aimAngle;
+    public float LoseSightTime => _loseSightTime;
+    public float RepathInterval => _repathInterval;
+}

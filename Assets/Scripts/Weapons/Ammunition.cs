@@ -29,6 +29,7 @@ public class Ammunition : MonoBehaviour
     {
         Projectile projectile = _pool.Get();
 
+        projectile.transform.SetParent(null);
         projectile.transform.SetPositionAndRotation(position, rotation);
         projectile.gameObject.SetActive(true);
 
@@ -64,6 +65,11 @@ public class Ammunition : MonoBehaviour
 
     private void DestroyProjectile(Projectile projectile)
     {
+        if (projectile == null)
+        {
+            return;
+        }
+
         projectile.Expired -= Return;
         Destroy(projectile.gameObject);
     }
