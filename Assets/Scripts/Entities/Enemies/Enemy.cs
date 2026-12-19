@@ -11,6 +11,7 @@ public class Enemy : MonoBehaviour, IDamagable
 
     [SerializeField] private int _minHealth = 0;
     [SerializeField] private int _maxHealth = 50;
+    [SerializeField] private int _scoreReward = 100;
 
     [SerializeField] private PatrolSettings _patrolSettings = new PatrolSettings();
     [SerializeField] private ChaseSettings _chaseSettings = new ChaseSettings();
@@ -19,9 +20,10 @@ public class Enemy : MonoBehaviour, IDamagable
     private Appearance _appearance;
     private StateMachine _stateMachine;
 
-    public event Action Died;
+    public event Action<Enemy> Died;
 
     public float HealthRatio => _health.Ratio;
+    public int ScoreReward => _scoreReward;
 
     private void Awake()
     {
@@ -61,9 +63,9 @@ public class Enemy : MonoBehaviour, IDamagable
         _stateMachine.Update();
     }
 
-    public bool TryTakeDamage(int damage)
+    public bool TryTakeDamage(Hit hit)
     {
-        return _health.TryTakeDamage(damage);
+        return _health.TryTakeDamage(hit.Damage);
     }
 
     public bool Heal(int healValue)
@@ -78,7 +80,7 @@ public class Enemy : MonoBehaviour, IDamagable
 
     private void Die()
     {
-        Died?.Invoke();
+        Died?.Invoke(this);
         Destroy(gameObject);
     }
 }

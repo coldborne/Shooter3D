@@ -12,6 +12,7 @@ public class Projectile : MonoBehaviour
 
     private float _lifeTimeLeft;
     private bool _isFlying;
+    private Vector3 _direction;
 
     public event Action<Projectile> Expired;
 
@@ -45,7 +46,7 @@ public class Projectile : MonoBehaviour
 
         if (collision.gameObject.TryGetComponent(out IDamagable target))
         {
-            _attacker.Attack(target);
+            _attacker.Attack(target, _direction);
         }
 
         Expire();
@@ -55,6 +56,7 @@ public class Projectile : MonoBehaviour
     {
         _rigidbody.linearVelocity = linearVelocity;
         _rigidbody.angularVelocity = Vector3.zero;
+        _direction = linearVelocity.normalized;
 
         _lifeTimeLeft = _lifeTime;
         _isFlying = true;

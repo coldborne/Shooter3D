@@ -1,4 +1,4 @@
 public interface IDamagable
 {
-    public bool TryTakeDamage(int damage);
+    public bool TryTakeDamage(Hit hit);
 }

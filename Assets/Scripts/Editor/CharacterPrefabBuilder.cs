@@ -48,15 +48,23 @@ public static class CharacterPrefabBuilder
     private static readonly Vector3 CameraPosition = new Vector3(0f, 2.4f, -3.4f);
     private static readonly Vector3 CameraRotation = new Vector3(15f, 0f, 0f);
     private static readonly Color BrokenSkinTint = new Color(0.725f, 0.70f, 0.79f);
+    private static readonly Vector3 PortraitCameraPosition = new Vector3(0f, 1.36f, 0.95f);
+    private static readonly Vector3 PortraitCameraRotation = new Vector3(0f, 180f, 0f);
+    private static readonly Color PortraitBackground = new Color(0.957f, 0.941f, 0.980f);
+    private const float PortraitFieldOfView = 45f;
+    private const float PortraitNearClip = 0.05f;
+    private const float PortraitFarClip = 3f;
+    private const float PortraitDepth = -10f;
+    private const string ProjectileTitle = "Злость";
 
     private static readonly WeaponData[] Weapons =
     {
-        new WeaponData("Flip", "Раскладушка", "mdl_phone_flip", 0.37f, new Vector3(0f, 0.204f, 0.141f), 40f, 0.25f),
-        new WeaponData("Brick", "Кирпич", "mdl_phone_brick", 0.234f, new Vector3(0f, 0.24f, 0.06f), 30f, 0.9f),
-        new WeaponData("Cat Ears", "Смартфон с ушками", "mdl_phone_cat_ears", 0.274f, new Vector3(0f, 0.24f, 0.06f), 60f, 0.35f),
-        new WeaponData("Slider", "Слайдер", "mdl_phone_slider", 0.276f, new Vector3(0f, 0.24f, 0.055f), 45f, 0.12f),
-        new WeaponData("Tablet", "Планшет", "mdl_phone_tablet", 0.352f, new Vector3(0f, 0.143f, 0.069f), 90f, 1.2f),
-        new WeaponData("Gaming", "Геймерский телефон", "mdl_phone_gaming", 0.333f, new Vector3(0f, 0.12f, 0.06f), 50f, 0.08f),
+        new WeaponData("Flip", "Раскладушка", "mdl_phone_flip", 0.37f, new Vector3(0f, 0.204f, 0.141f), 40f, 0.25f, 12, 1.2f),
+        new WeaponData("Brick", "Кирпич", "mdl_phone_brick", 0.234f, new Vector3(0f, 0.24f, 0.06f), 30f, 0.9f, 6, 2f),
+        new WeaponData("Cat Ears", "Смартфон с ушками", "mdl_phone_cat_ears", 0.274f, new Vector3(0f, 0.24f, 0.06f), 60f, 0.35f, 30, 1.5f),
+        new WeaponData("Slider", "Слайдер", "mdl_phone_slider", 0.276f, new Vector3(0f, 0.24f, 0.055f), 45f, 0.12f, 40, 1.8f),
+        new WeaponData("Tablet", "Планшет", "mdl_phone_tablet", 0.352f, new Vector3(0f, 0.143f, 0.069f), 90f, 1.2f, 5, 2.5f),
+        new WeaponData("Gaming", "Геймерский телефон", "mdl_phone_gaming", 0.333f, new Vector3(0f, 0.12f, 0.06f), 50f, 0.08f, 60, 3f),
     };
 
     private static readonly LookData[] Looks =
@@ -113,6 +121,8 @@ public static class CharacterPrefabBuilder
         CreateCatalog(weaponConfigs, looks);
         AssetDatabase.SaveAssets();
 
+        SetupProjectile(playerProjectile);
+        SetupProjectile(enemyProjectile);
         GameObject[] weaponPrefabs = BuildWeaponPrefabs(weaponConfigs, playerProjectile);
 
         BuildPlayer(looks[PlayerLookIndex], faceSet, weaponPrefabs[PlayerWeaponIndex], playerLayer);
@@ -139,6 +149,10 @@ public static class CharacterPrefabBuilder
             settings.FindProperty("_muzzlePosition").vector3Value = data.Muzzle;
             settings.FindProperty("_projectileSpeed").floatValue = data.ProjectileSpeed;
             settings.FindProperty("_cooldown").floatValue = data.Cooldown;
+            settings.FindProperty("_magazineSize").intValue = data.MagazineSize;
+            settings.FindProperty("_reloadTime").floatValue = data.ReloadTime;
+            settings.FindProperty("_icon").objectReferenceValue =
+                AssetDatabase.LoadAssetAtPath<Sprite>($"{HudBuilder.WeaponIconsPath}/{data.FileName}.png");
             settings.ApplyModifiedPropertiesWithoutUndo();
 
             configs[weaponIndex] = config;
@@ -222,6 +236,8 @@ public static class CharacterPrefabBuilder
         cameraObject.AddComponent<AudioListener>();
         cameraObject.tag = MainCameraTag;
 
+        CreatePortraitCamera(player.transform, layer);
+
         SetupAppearance(appearance, look, faceSet, body, weapon);
         SetReference(playerComponent, "_weapon", weapon);
         SetReference(playerComponent, "_inputReader", inputReader);
@@ -267,6 +283,40 @@ public static class CharacterPrefabBuilder
 
         LayerChanger.SetLayer(enemy, layer);
         Save(enemy, $"{PrefabsPath}/{CharacterPrefabsFolder}/Enemy.prefab");
+    }
+
+    private static void SetupProjectile(Projectile projectile)
+    {
+        SerializedObject settings = new SerializedObject(projectile.GetComponent<Attacker>());
+        settings.FindProperty("_title").stringValue = ProjectileTitle;
+        settings.FindProperty("_icon").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>(HudBuilder.AngerIconPath);
+        settings.ApplyModifiedPropertiesWithoutUndo();
+        EditorUtility.SetDirty(projectile.gameObject);
+    }
+
+    private static void CreatePortraitCamera(Transform player, int layer)
+    {
+        RenderTexture portrait = AssetDatabase.LoadAssetAtPath<RenderTexture>(HudBuilder.PortraitTexturePath);
+
+        if (portrait == null)
+        {
+            return;
+        }
+
+        GameObject cameraObject = new GameObject("Portrait Camera");
+        cameraObject.transform.SetParent(player, false);
+        cameraObject.transform.localPosition = PortraitCameraPosition;
+        cameraObject.transform.localRotation = Quaternion.Euler(PortraitCameraRotation);
+
+        Camera portraitCamera = cameraObject.AddComponent<Camera>();
+        portraitCamera.targetTexture = portrait;
+        portraitCamera.cullingMask = 1 << layer;
+        portraitCamera.clearFlags = CameraClearFlags.SolidColor;
+        portraitCamera.backgroundColor = PortraitBackground;
+        portraitCamera.fieldOfView = PortraitFieldOfView;
+        portraitCamera.nearClipPlane = PortraitNearClip;
+        portraitCamera.farClipPlane = PortraitFarClip;
+        portraitCamera.depth = PortraitDepth;
     }
 
     private static void AddCharacterController(GameObject character)
@@ -454,10 +504,14 @@ public static class CharacterPrefabBuilder
         public readonly Vector3 Muzzle;
         public readonly float ProjectileSpeed;
         public readonly float Cooldown;
+        public readonly int MagazineSize;
+        public readonly float ReloadTime;
 
         public WeaponData(string fileName, string title, string modelName, float scale, Vector3 muzzle,
-            float projectileSpeed, float cooldown)
+            float projectileSpeed, float cooldown, int magazineSize, float reloadTime)
         {
+            MagazineSize = magazineSize;
+            ReloadTime = reloadTime;
             FileName = fileName;
             Title = title;
             ModelName = modelName;

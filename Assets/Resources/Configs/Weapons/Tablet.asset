@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: Tablet
   m_EditorClassIdentifier: Assembly-CSharp::WeaponConfig
   _title: "\u041F\u043B\u0430\u043D\u0448\u0435\u0442"
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: ac36cce1a98c4154b9d16e6aabc76deb, type: 3}
   _model: {fileID: 919132149155446097, guid: 9785702c2f76be64c99eefa1facbc6e9, type: 3}
   _modelScale: 0.352
   _modelRotation: {x: 0, y: 180, z: 0}
   _muzzlePosition: {x: 0, y: 0.143, z: 0.069}
   _projectileSpeed: 90
   _cooldown: 1.2
+  _magazineSize: 5
+  _reloadTime: 2.5

@@ -9,7 +9,11 @@ public class Game : MonoBehaviour
 
     [SerializeField] private Player _player;
 
+    private float _startTime;
+
     public event Action Ended;
+
+    public float PlayTime { get; private set; }
 
     private void OnEnable()
     {
@@ -21,6 +25,11 @@ public class Game : MonoBehaviour
         _player.Died -= EndGame;
     }
 
+    private void Start()
+    {
+        _startTime = Time.time;
+    }
+
     [ContextMenu("Restart")]
     public void Restart()
     {
@@ -30,6 +39,7 @@ public class Game : MonoBehaviour
 
     private void EndGame()
     {
+        PlayTime = Time.time - _startTime;
         _player.gameObject.SetActive(false);
         Time.timeScale = PausedTimeScale;
         Ended?.Invoke();

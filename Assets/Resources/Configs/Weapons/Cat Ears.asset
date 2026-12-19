@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: Cat Ears
   m_EditorClassIdentifier: Assembly-CSharp::WeaponConfig
   _title: "\u0421\u043C\u0430\u0440\u0442\u0444\u043E\u043D \u0441 \u0443\u0448\u043A\u0430\u043C\u0438"
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 273bcb3381f14f6cb043c5263373e636, type: 3}
   _model: {fileID: 919132149155446097, guid: ca14ba3236f1aa14a88bc17c08fc02f8, type: 3}
   _modelScale: 0.274
   _modelRotation: {x: 0, y: 180, z: 0}
   _muzzlePosition: {x: 0, y: 0.24, z: 0.06}
   _projectileSpeed: 60
   _cooldown: 0.35
+  _magazineSize: 30
+  _reloadTime: 1.5

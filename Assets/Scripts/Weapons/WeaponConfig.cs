@@ -15,6 +15,8 @@ public class WeaponConfig : ScriptableObject
     [Header("Shooting")]
     [SerializeField] private float _projectileSpeed = 40f;
     [SerializeField] private float _cooldown = 0.3f;
+    [SerializeField] private int _magazineSize = 30;
+    [SerializeField] private float _reloadTime = 1.5f;
 
     public string Title => _title;
     public Sprite Icon => _icon;
@@ -24,4 +26,6 @@ public class WeaponConfig : ScriptableObject
     public Vector3 MuzzlePosition => _muzzlePosition;
     public float ProjectileSpeed => _projectileSpeed;
     public float Cooldown => _cooldown;
+    public int MagazineSize => _magazineSize;
+    public float ReloadTime => _reloadTime;
 }

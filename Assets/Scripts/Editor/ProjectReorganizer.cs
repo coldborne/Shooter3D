@@ -38,7 +38,13 @@ public static class ProjectReorganizer
     private static void SetUp()
     {
         Reorganize();
+        bool isHudReady = HudBuilder.PrepareAssets();
         CharacterPrefabBuilder.Build();
+
+        if (isHudReady)
+        {
+            HudBuilder.BuildPrefab();
+        }
     }
 
     [MenuItem(ReorganizeMenuPath, priority = 1)]

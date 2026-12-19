@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: Flip
   m_EditorClassIdentifier: Assembly-CSharp::WeaponConfig
   _title: "\u0420\u0430\u0441\u043A\u043B\u0430\u0434\u0443\u0448\u043A\u0430"
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 7b686efbfd2f4c918ad2bb7d3110fca2, type: 3}
   _model: {fileID: 919132149155446097, guid: 2b5b09ef4e846914a8cbe8fc8d1d8d16, type: 3}
   _modelScale: 0.37
   _modelRotation: {x: 0, y: 180, z: 0}
   _muzzlePosition: {x: 0, y: 0.204, z: 0.141}
   _projectileSpeed: 40
   _cooldown: 0.25
+  _magazineSize: 12
+  _reloadTime: 1.2

@@ -101,7 +101,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1a28ebb27b6f4d57ab23acf37a519c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Mover
-  _speed: 7
+  _speed: 5
   _groundedVerticalSpeed: -2
 --- !u!114 &4652400322625372215
 MonoBehaviour:
@@ -115,7 +115,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4fd2797464d04fa5abbaf83b6e9a53e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rotator
-  _speed: 10
+  _speed: 360
 --- !u!114 &644100365517332898
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -180,6 +180,7 @@ MonoBehaviour:
   _weapon: {fileID: 3581516913032913054}
   _minHealth: 0
   _maxHealth: 50
+  _scoreReward: 100
   _patrolSettings:
     _minPointDistance: 6
     _maxPointDistance: 20

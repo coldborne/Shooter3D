@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: Slider
   m_EditorClassIdentifier: Assembly-CSharp::WeaponConfig
   _title: "\u0421\u043B\u0430\u0439\u0434\u0435\u0440"
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: b8f60f8a0c6b495085b054e06dc3fcfe, type: 3}
   _model: {fileID: 919132149155446097, guid: ad97e521043562045b5a7d892c417ea4, type: 3}
   _modelScale: 0.276
   _modelRotation: {x: 0, y: 180, z: 0}
   _muzzlePosition: {x: 0, y: 0.24, z: 0.055}
   _projectileSpeed: 45
   _cooldown: 0.12
+  _magazineSize: 40
+  _reloadTime: 1.8

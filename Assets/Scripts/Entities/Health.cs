@@ -22,6 +22,10 @@ public class Health
 
     public bool IsAlive => _value > MinValue;
 
+    public int Value => _value;
+
+    public int Max => MaxValue;
+
     public bool TryTakeDamage(int damage)
     {
         if (damage < 0 || IsAlive == false)

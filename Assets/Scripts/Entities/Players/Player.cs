@@ -20,8 +20,14 @@ public class Player : MonoBehaviour, IDamagable
     private Vector2 _inputDirection;
 
     public event Action Died;
+    public event Action<int, int> HealthChanged;
+    public event Action<Hit> Damaged;
 
     public float HealthRatio => _health.Ratio;
+    public int Health => _health.Value;
+    public int MaxHealth => _health.Max;
+    public Weapon Weapon => _weapon;
+    public Appearance Appearance => _appearance;
 
     private void Awake()
     {
@@ -54,9 +60,15 @@ public class Player : MonoBehaviour, IDamagable
         Move();
     }
 
-    public bool TryTakeDamage(int damage)
+    public bool TryTakeDamage(Hit hit)
     {
-        return _health.TryTakeDamage(damage);
+        if (_health.TryTakeDamage(hit.Damage) == false)
+        {
+            return false;
+        }
+
+        Damaged?.Invoke(hit);
+        return true;
     }
 
     public bool Heal(int healValue)
@@ -83,6 +95,7 @@ public class Player : MonoBehaviour, IDamagable
     private void ShowHealth()
     {
         _appearance.ShowHealth(_health.Ratio);
+        HealthChanged?.Invoke(_health.Value, _health.Max);
     }
 
     private void Die()

@@ -22,6 +22,8 @@ public class Appearance : MonoBehaviour
     public event Action<int> FaceChanged;
 
     public CharacterLook Look => _look;
+    public FaceStage CurrentStage => _stageIndex >= 0 ? _faceSet.Stages[_stageIndex] : null;
+    public int StageIndex => _stageIndex;
     public WeaponConfig WeaponConfig => _weapon != null ? _weapon.Config : null;
 
     private void Awake()
