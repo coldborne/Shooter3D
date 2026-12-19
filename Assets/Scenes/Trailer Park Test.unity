@@ -18567,6 +18567,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1312226813837825131, guid: 7a45c4def91b5488cb84634b824be752, type: 3}
+      propertyPath: _ammunition
+      value: 
+      objectReference: {fileID: 1154159486}
     - target: {fileID: 6555229264142868151, guid: 7a45c4def91b5488cb84634b824be752, type: 3}
       propertyPath: _inputReader
       value: 
@@ -18578,13 +18582,36 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 241620286393530869, guid: 7a45c4def91b5488cb84634b824be752, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1154159486}
   m_SourcePrefab: {fileID: 100100000, guid: 7a45c4def91b5488cb84634b824be752, type: 3}
 --- !u!4 &1154159484 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 274517753514241039, guid: 7a45c4def91b5488cb84634b824be752, type: 3}
   m_PrefabInstance: {fileID: 1154159483}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1154159485 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 241620286393530869, guid: 7a45c4def91b5488cb84634b824be752, type: 3}
+  m_PrefabInstance: {fileID: 1154159483}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1154159486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1154159485}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf5fc083a9ce243408ec162dd7f7db8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Ammunition
+  _prefab: {fileID: 3491312089729374944, guid: f76e25e201682420ba39a1896cf0d595, type: 3}
+  _defaultCapacity: 10
+  _maxSize: 50
 --- !u!1 &1166649990
 GameObject:
   m_ObjectHideFlags: 0
