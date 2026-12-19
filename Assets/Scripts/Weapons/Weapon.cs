@@ -3,21 +3,22 @@ using UnityEngine;
 public class Weapon : MonoBehaviour
 {
     [SerializeField] private int _speed = 10;
-    [SerializeField] private InputReader _inputReader;
+    
+    [SerializeField] private float _cooldown = 0.2f;
     [SerializeField] private ProjectileSpawner _projectileSpawner;
 
-    private void OnEnable()
-    {
-        _inputReader.AttackButtonPressed += Shoot;
-    }
+    private float _nextShotTime;
 
-    private void OnDisable()
+    public bool TryShoot()
     {
-        _inputReader.AttackButtonPressed -= Shoot;
-    }
-
-    private void Shoot()
-    {
+        if (Time.time < _nextShotTime)
+        {
+            return false;
+        }
+        
+        _nextShotTime = Time.time + _cooldown;
         _projectileSpawner.Spawn(_speed);
+
+        return true;
     }
 }
