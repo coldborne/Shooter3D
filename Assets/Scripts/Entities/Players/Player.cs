@@ -2,14 +2,17 @@ using System;
 using UnityEngine;
 
 [RequireComponent(typeof(Mover))]
+[RequireComponent(typeof(Rotator))]
 public class Player : MonoBehaviour, IDamagable
 {
     [SerializeField] private InputReader _inputReader;
 
     [SerializeField] private int MinHealth = 0;
     [SerializeField] private int MaxHealth = 100;
+    [SerializeField] private float _lookSensitivity = 0.15f;
 
     private Mover _mover;
+    private Rotator _rotator;
     private Health _health;
     private Vector2 _inputDirection;
 
@@ -19,18 +22,21 @@ public class Player : MonoBehaviour, IDamagable
     {
         _health = new Health(MinHealth, MaxHealth);
         _mover = GetComponent<Mover>();
+        _rotator = GetComponent<Rotator>();
     }
 
     void OnEnable()
     {
         _health.Died += Die;
         _inputReader.MoveDirectionChanged += SetMoveDirection;
+        _inputReader.LookDeltaReceived += Turn;
     }
 
     private void OnDisable()
     {
         _health.Died -= Die;
         _inputReader.MoveDirectionChanged -= SetMoveDirection;
+        _inputReader.LookDeltaReceived -= Turn;
     }
 
     private void Update()
@@ -47,6 +53,11 @@ public class Player : MonoBehaviour, IDamagable
     {
         Vector3 direction = transform.right * _inputDirection.x + transform.forward * _inputDirection.y;
         _mover.Move(direction);
+    }
+
+    private void Turn(Vector2 lookDelta)
+    {
+        _rotator.Rotate(lookDelta.x * _lookSensitivity);
     }
 
     private void Die()
