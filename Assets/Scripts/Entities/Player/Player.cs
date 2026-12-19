@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Player : MonoBehaviour, IDamagable
@@ -7,9 +8,26 @@ public class Player : MonoBehaviour, IDamagable
 
     private Health _health;
 
+    public event Action Died;
+
     private void Awake()
     {
         _health = new Health(MinHealth, MaxHealth);
+    }
+
+    void OnEnable()
+    {
+        _health.Died += Die;
+    }
+
+    private void OnDisable()
+    {
+        _health.Died -= Die;
+    }
+
+    private void Die()
+    {
+        Died?.Invoke();
     }
 
     public bool TryTakeDamage(int damage)

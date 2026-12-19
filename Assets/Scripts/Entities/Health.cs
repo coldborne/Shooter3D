@@ -7,6 +7,8 @@ public class Health
 
     private int _value;
 
+    public event Action Died;
+
     public Health(int minValue, int maxValue)
     {
         MinValue = minValue;
@@ -23,6 +25,12 @@ public class Health
         }
 
         _value = Math.Max(_value - damage, MinValue);
+
+        if (_value == MinValue)
+        {
+            Died?.Invoke();
+        }
+
         return true;
     }
 
