@@ -20,9 +20,11 @@ public class Health
 
     public float Ratio => (float)(_value - MinValue) / (MaxValue - MinValue);
 
+    public bool IsAlive => _value > MinValue;
+
     public bool TryTakeDamage(int damage)
     {
-        if (damage < 0)
+        if (damage < 0 || IsAlive == false)
         {
             return false;
         }
@@ -40,7 +42,7 @@ public class Health
 
     public bool Heal(int healValue)
     {
-        if (healValue < 0)
+        if (healValue < 0 || IsAlive == false)
         {
             return false;
         }

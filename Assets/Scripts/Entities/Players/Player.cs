@@ -87,6 +87,8 @@ public class Player : MonoBehaviour, IDamagable
 
     private void Die()
     {
+        _inputDirection = Vector2.zero;
+        enabled = false;
         Died?.Invoke();
     }
 
