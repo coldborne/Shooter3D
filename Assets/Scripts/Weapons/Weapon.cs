@@ -8,12 +8,12 @@ public class Weapon : MonoBehaviour
 
     private void OnEnable()
     {
-        _inputReader.LeftMouseButtonPressed += Shoot;
+        _inputReader.AttackButtonPressed += Shoot;
     }
 
     private void OnDisable()
     {
-        _inputReader.LeftMouseButtonPressed -= Shoot;
+        _inputReader.AttackButtonPressed -= Shoot;
     }
 
     private void Shoot()
