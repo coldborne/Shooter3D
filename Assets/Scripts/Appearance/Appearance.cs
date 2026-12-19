@@ -1,8 +1,14 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Appearance : MonoBehaviour
 {
+    public const string BodyModelName = "Model";
+    public const string TorsoName = "Torso";
+
+    private const string RemovedSuffix = " (Removed)";
+
     private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
 
     [SerializeField] private CharacterLook _look;
@@ -10,9 +16,9 @@ public class Appearance : MonoBehaviour
     [SerializeField] private Transform _bodySocket;
     [SerializeField] private Weapon _weapon;
 
+    private readonly List<SkinSlot> _skinSlots = new List<SkinSlot>();
+
     private GameObject _body;
-    private Renderer _bodyRenderer;
-    private int _skinMaterialIndex = -1;
     private Color _skinColor;
     private GameObject[] _faces;
     private int _stageIndex = -1;
@@ -44,19 +50,22 @@ public class Appearance : MonoBehaviour
     {
         if (_body != null)
         {
-            Destroy(_body);
+            AttachFaces(_bodySocket, false);
+            Remove(_body);
         }
 
         _look = look;
         _body = Instantiate(look.Body, _bodySocket);
+        _body.name = BodyModelName;
         _body.transform.localPosition = Vector3.zero;
         _body.transform.localRotation = Quaternion.identity;
         LayerChanger.SetLayer(_body, gameObject.layer);
 
-        _bodyRenderer = _body.GetComponentInChildren<Renderer>();
-        _skinMaterialIndex = Array.IndexOf(_bodyRenderer.sharedMaterials, look.SkinMaterial);
-        _skinColor = look.SkinMaterial != null ? look.SkinMaterial.GetColor(BaseColorId) : Color.white;
+        Transform torso = FindChild(_body.transform, TorsoName);
+        AttachFaces(torso != null ? torso : _bodySocket, true);
 
+        _skinColor = look.SkinMaterial != null ? look.SkinMaterial.GetColor(BaseColorId) : Color.white;
+        CollectSkinSlots(look.SkinMaterial);
         ApplySkinTint();
         LookChanged?.Invoke(look);
     }
@@ -86,11 +95,31 @@ public class Appearance : MonoBehaviour
         FaceChanged?.Invoke(stageIndex);
     }
 
+    private static Transform FindChild(Transform parent, string childName)
+    {
+        foreach (Transform child in parent.GetComponentsInChildren<Transform>(true))
+        {
+            if (child.name == childName)
+            {
+                return child;
+            }
+        }
+
+        return null;
+    }
+
+    private static void Remove(GameObject target)
+    {
+        target.name += RemovedSuffix;
+        target.SetActive(false);
+        Destroy(target);
+    }
+
     private void ClearPreview()
     {
         foreach (Transform child in _bodySocket)
         {
-            Destroy(child.gameObject);
+            Remove(child.gameObject);
         }
     }
 
@@ -109,15 +138,60 @@ public class Appearance : MonoBehaviour
         }
     }
 
+    private void AttachFaces(Transform parent, bool keepWorldPosition)
+    {
+        foreach (GameObject face in _faces)
+        {
+            face.transform.SetParent(parent, keepWorldPosition);
+
+            if (keepWorldPosition == false)
+            {
+                face.transform.localPosition = Vector3.zero;
+                face.transform.localRotation = Quaternion.identity;
+            }
+        }
+    }
+
+    private void CollectSkinSlots(Material skinMaterial)
+    {
+        _skinSlots.Clear();
+
+        foreach (Renderer bodyRenderer in _body.GetComponentsInChildren<Renderer>(true))
+        {
+            int materialIndex = Array.IndexOf(bodyRenderer.sharedMaterials, skinMaterial);
+
+            if (materialIndex >= 0)
+            {
+                _skinSlots.Add(new SkinSlot(bodyRenderer, materialIndex));
+            }
+        }
+    }
+
     private void ApplySkinTint()
     {
-        if (_bodyRenderer == null || _skinMaterialIndex < 0 || _stageIndex < 0)
+        if (_stageIndex < 0)
         {
             return;
         }
 
         FaceStage stage = _faceSet.Stages[_stageIndex];
         _propertyBlock.SetColor(BaseColorId, Color.Lerp(_skinColor, stage.SkinTint, stage.SkinTintStrength));
-        _bodyRenderer.SetPropertyBlock(_propertyBlock, _skinMaterialIndex);
+
+        foreach (SkinSlot slot in _skinSlots)
+        {
+            slot.Renderer.SetPropertyBlock(_propertyBlock, slot.MaterialIndex);
+        }
+    }
+
+    private readonly struct SkinSlot
+    {
+        public readonly Renderer Renderer;
+        public readonly int MaterialIndex;
+
+        public SkinSlot(Renderer renderer, int materialIndex)
+        {
+            Renderer = renderer;
+            MaterialIndex = materialIndex;
+        }
     }
 }

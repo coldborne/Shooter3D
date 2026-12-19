@@ -19,6 +19,8 @@ GameObject:
   - component: {fileID: 738902883802499277}
   - component: {fileID: 4742741803773788391}
   - component: {fileID: 4572714659648571753}
+  - component: {fileID: 5752436361943233926}
+  - component: {fileID: 8163966616413879756}
   - component: {fileID: 4529434144727016799}
   m_Layer: 7
   m_Name: Enemy
@@ -326,10 +328,47 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 3139e0f8612b409bbd4240579fd8c64a, type: 3}
   - {fileID: 8300000, guid: 0387e311b755445496d70e242f02feaa, type: 3}
   - {fileID: 8300000, guid: 3b335b6870d540eaa1c2fafc29a4d6a9, type: 3}
-  _stepDistance: 1.4
-  _minSpeed: 0.3
   _minPitch: 0.85
   _maxPitch: 1.15
+--- !u!95 &5752436361943233926
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 552930636539148479}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: f8991c0a8ee68426584bf759a3673c96, type: 2}
+  m_CullingMode: 1
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8163966616413879756
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 552930636539148479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 791f0d4fd97446c6aab57df649fead7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterAnimator
+  _appearance: {fileID: 4256548218483780604}
+  _referenceSpeed: 5
+  _moveThreshold: 0.3
+  _minSpeedMultiplier: 0.6
+  _maxSpeedMultiplier: 1.5
 --- !u!114 &4529434144727016799
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -709,9 +748,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3941540436275418399}
     m_Modifications:
+    - target: {fileID: -8686580123772010349, guid: 10727386f3db473f8798008433a3fd5e, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 10727386f3db473f8798008433a3fd5e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 10727386f3db473f8798008433a3fd5e, type: 3}
       propertyPath: m_LocalPosition.y
@@ -731,11 +774,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 10727386f3db473f8798008433a3fd5e, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 10727386f3db473f8798008433a3fd5e, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 10727386f3db473f8798008433a3fd5e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -749,11 +792,27 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 10727386f3db473f8798008433a3fd5e, type: 3}
-      propertyPath: m_Name
-      value: mdl_char_courier_cap_body
+    - target: {fileID: -4209184801561516950, guid: 10727386f3db473f8798008433a3fd5e, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -741832106251744268, guid: 10727386f3db473f8798008433a3fd5e, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 10727386f3db473f8798008433a3fd5e, type: 3}
+      propertyPath: m_Name
+      value: Model
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 10727386f3db473f8798008433a3fd5e, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6167166310494304382, guid: 10727386f3db473f8798008433a3fd5e, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6917612166102868180, guid: 10727386f3db473f8798008433a3fd5e, type: 3}
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}

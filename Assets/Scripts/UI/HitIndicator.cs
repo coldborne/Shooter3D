@@ -8,8 +8,8 @@ public class HitIndicator : MonoBehaviour
 
     [SerializeField] private Image[] _sectors;
     [SerializeField] private string[] _directionTitles;
-    [SerializeField] private Color _idleColor = new Color(1f, 1f, 1f, 0.3f);
     [SerializeField] private Color _hitColor = new Color(0.949f, 0.561f, 0.545f, 0.95f);
+    [SerializeField] private float _sectorShowDuration = 0.8f;
 
     [Header("Chip")]
     [SerializeField] private RectTransform _chip;
@@ -22,14 +22,15 @@ public class HitIndicator : MonoBehaviour
     [SerializeField] private float _showDuration = 1f;
 
     private Player _player;
-    private int _activeIndex = -1;
-    private float _timeLeft;
+    private float[] _sectorTimesLeft;
+    private float _chipTimeLeft;
 
     public void Init(Player player)
     {
         _player = player;
         _player.Damaged += ShowHit;
-        Hide();
+        _sectorTimesLeft = new float[_sectors.Length];
+        HideAll();
     }
 
     private void OnDestroy()
@@ -42,21 +43,12 @@ public class HitIndicator : MonoBehaviour
 
     private void Update()
     {
-        if (_timeLeft <= 0f)
+        for (int sectorIndex = 0; sectorIndex < _sectors.Length; sectorIndex++)
         {
-            return;
+            UpdateSector(sectorIndex);
         }
 
-        _timeLeft -= Time.deltaTime;
-        float strength = Mathf.Clamp01(_timeLeft / _showDuration);
-
-        _chipGroup.alpha = strength;
-        _sectors[_activeIndex].color = Color.Lerp(_idleColor, _hitColor, strength);
-
-        if (_timeLeft <= 0f)
-        {
-            Hide();
-        }
+        UpdateChip();
     }
 
     private void ShowHit(Hit hit)
@@ -66,9 +58,8 @@ public class HitIndicator : MonoBehaviour
         float sectorAngle = FullCircle / _sectors.Length;
         int index = (Mathf.RoundToInt(angle / sectorAngle) % _sectors.Length + _sectors.Length) % _sectors.Length;
 
-        Hide();
-        _activeIndex = index;
-        _timeLeft = _showDuration;
+        _sectorTimesLeft[index] = _sectorShowDuration;
+        _sectors[index].enabled = true;
         _sectors[index].color = _hitColor;
 
         float radians = index * sectorAngle * Mathf.Deg2Rad;
@@ -78,16 +69,49 @@ public class HitIndicator : MonoBehaviour
         _chipIcon.sprite = hit.Icon;
         _chipIcon.enabled = hit.Icon != null;
         _chipGroup.alpha = 1f;
+        _chipTimeLeft = _showDuration;
     }
 
-    private void Hide()
+    private void UpdateSector(int sectorIndex)
+    {
+        if (_sectorTimesLeft[sectorIndex] <= 0f)
+        {
+            return;
+        }
+
+        _sectorTimesLeft[sectorIndex] -= Time.deltaTime;
+        Image sector = _sectors[sectorIndex];
+
+        if (_sectorTimesLeft[sectorIndex] <= 0f)
+        {
+            sector.enabled = false;
+            return;
+        }
+
+        Color color = _hitColor;
+        color.a *= _sectorTimesLeft[sectorIndex] / _sectorShowDuration;
+        sector.color = color;
+    }
+
+    private void UpdateChip()
+    {
+        if (_chipTimeLeft <= 0f)
+        {
+            return;
+        }
+
+        _chipTimeLeft -= Time.deltaTime;
+        _chipGroup.alpha = Mathf.Clamp01(_chipTimeLeft / _showDuration);
+    }
+
+    private void HideAll()
     {
         foreach (Image sector in _sectors)
         {
-            sector.color = _idleColor;
+            sector.enabled = false;
         }
 
         _chipGroup.alpha = 0f;
-        _timeLeft = 0f;
+        _chipTimeLeft = 0f;
     }
 }

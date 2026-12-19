@@ -59,6 +59,7 @@ public static class CharacterPrefabBuilder
     private const float WeaponHearingDistance = 40f;
     private const float FootstepsHearingDistance = 20f;
     private const float PlayerFootstepsVolume = 0.6f;
+    private const float AnimationReferenceSpeed = 5f;
     private const string EmotionPrefabsFolder = "Emotions";
     private const string ProjectileModelsPath = ModelsPath + "/Projectiles";
     private const string EmojiIconsPath = "Assets/Resources/Sprites/Icons/Emoji";
@@ -156,10 +157,11 @@ public static class CharacterPrefabBuilder
         Emotion[] playerEmotions = PickEmotions(emotions, PlayerEmotionNames);
         Emotion[] enemyEmotions = PickEmotions(emotions, EnemyEmotionNames);
         GameObject[] weaponPrefabs = BuildWeaponPrefabs(weaponConfigs, playerEmotions[0], playerProjectileLayer);
+        RuntimeAnimatorController animatorController = AnimationBuilder.Build(looks[PlayerLookIndex].Body, WeaponSocketPosition);
 
-        BuildPlayer(looks[PlayerLookIndex], faceSet, weaponPrefabs[PlayerWeaponIndex], playerEmotions,
+        BuildPlayer(looks[PlayerLookIndex], faceSet, weaponPrefabs[PlayerWeaponIndex], playerEmotions, animatorController,
             playerLayer, playerProjectileLayer);
-        BuildEnemy(looks[EnemyLookIndex], faceSet, weaponPrefabs[EnemyWeaponIndex], catalog, enemyEmotions,
+        BuildEnemy(looks[EnemyLookIndex], faceSet, weaponPrefabs[EnemyWeaponIndex], catalog, enemyEmotions, animatorController,
             enemyLayer, enemyProjectileLayer, playerProjectileLayer);
 
         AssetDatabase.SaveAssets();
@@ -324,6 +326,20 @@ public static class CharacterPrefabBuilder
         return Save(root, path).GetComponent<Projectile>();
     }
 
+    private static void AddAnimator(GameObject character, Appearance appearance, RuntimeAnimatorController controller)
+    {
+        Animator animator = character.AddComponent<Animator>();
+        animator.runtimeAnimatorController = controller;
+        animator.applyRootMotion = false;
+        animator.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
+
+        CharacterAnimator characterAnimator = character.AddComponent<CharacterAnimator>();
+        SerializedObject settings = new SerializedObject(characterAnimator);
+        settings.FindProperty("_appearance").objectReferenceValue = appearance;
+        settings.FindProperty("_referenceSpeed").floatValue = AnimationReferenceSpeed;
+        settings.ApplyModifiedPropertiesWithoutUndo();
+    }
+
     private static void AddFootsteps(GameObject character, bool isSpatial, float volume)
     {
         AudioSource source = AudioBuilder.AddSource(character, AudioBuilder.FootstepsGroup, isSpatial, FootstepsHearingDistance);
@@ -353,7 +369,7 @@ public static class CharacterPrefabBuilder
     }
 
     private static void BuildPlayer(CharacterLook look, FaceSet faceSet, GameObject weaponPrefab, Emotion[] emotions,
-        int layer, int projectileLayer)
+        RuntimeAnimatorController animatorController, int layer, int projectileLayer)
     {
         GameObject player = new GameObject("Player");
         AddCharacterController(player);
@@ -369,6 +385,7 @@ public static class CharacterPrefabBuilder
         SetupAmmunition(weapon, player.GetComponent<CharacterController>(), projectileLayer, projectileLayer);
         weapon.GetComponent<AudioSource>().spatialBlend = 0f;
         AddFootsteps(player, false, PlayerFootstepsVolume);
+        AddAnimator(player, appearance, animatorController);
 
         PlayerHurtSound hurtSound = player.AddComponent<PlayerHurtSound>();
         SerializedObject hurtSettings = new SerializedObject(hurtSound);
@@ -403,7 +420,7 @@ public static class CharacterPrefabBuilder
     }
 
     private static void BuildEnemy(CharacterLook look, FaceSet faceSet, GameObject weaponPrefab, Catalog catalog,
-        Emotion[] emotions, int layer, int attackLayer, int healLayer)
+        Emotion[] emotions, RuntimeAnimatorController animatorController, int layer, int attackLayer, int healLayer)
     {
         GameObject enemy = new GameObject("Enemy");
         AddCharacterController(enemy);
@@ -425,6 +442,7 @@ public static class CharacterPrefabBuilder
         Weapon weapon = AttachWeapon(enemy.transform, weaponPrefab);
         SetupAmmunition(weapon, enemy.GetComponent<CharacterController>(), attackLayer, healLayer);
         AddFootsteps(enemy, true, 1f);
+        AddAnimator(enemy, appearance, animatorController);
 
         GameObject deathSoundObject = CreateChild(enemy.transform, "Death Sound", new Vector3(0f, EyesHeight, 0f)).gameObject;
         EnemyDeathSound deathSound = enemy.AddComponent<EnemyDeathSound>();
@@ -491,7 +509,8 @@ public static class CharacterPrefabBuilder
     private static Transform CreateBody(Transform character, CharacterLook look, FaceSet faceSet)
     {
         Transform body = CreateChild(character, "Body", Vector3.zero);
-        PrefabUtility.InstantiatePrefab(look.Body, body);
+        GameObject model = (GameObject)PrefabUtility.InstantiatePrefab(look.Body, body);
+        model.name = Appearance.BodyModelName;
         PrefabUtility.InstantiatePrefab(faceSet.Stages[0].Face, body);
         return body;
     }
