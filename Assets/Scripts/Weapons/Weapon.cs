@@ -18,6 +18,6 @@ public class Weapon : MonoBehaviour
 
     private void Shoot()
     {
-        _projectileSpawner.Spawn(Vector3.forward * _speed);
+        _projectileSpawner.Spawn(_speed);
     }
 }

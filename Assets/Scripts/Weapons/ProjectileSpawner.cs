@@ -5,10 +5,10 @@ public class ProjectileSpawner : MonoBehaviour
     [SerializeField] private Projectile _prefab;
     [SerializeField] private Transform _spawnPoint;
 
-    public void Spawn(Vector3 velocity)
+    public void Spawn(float speed)
     {
-        Projectile projectile = Instantiate(_prefab, _spawnPoint.position, Quaternion.identity);
+        Projectile projectile = Instantiate(_prefab, _spawnPoint.position, _spawnPoint.rotation);
 
-        projectile.Init(velocity, _spawnPoint.forward);
+        projectile.Init(_spawnPoint.forward * speed);
     }
 }

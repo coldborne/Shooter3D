@@ -22,9 +22,8 @@ public class Projectile : MonoBehaviour
         }
     }
 
-    public void Init(Vector3 linearVelocity, Vector3 rotation)
+    public void Init(Vector3 linearVelocity)
     {
         _rigidbody.linearVelocity = linearVelocity;
-        transform.Rotate(rotation);
     }
 }
