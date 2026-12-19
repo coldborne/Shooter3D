@@ -47,12 +47,19 @@ public class Ammunition : MonoBehaviour
 
     private void Return(Projectile projectile)
     {
+        if (this == null)
+        {
+            DestroyProjectile(projectile);
+            return;
+        }
+
         _pool.Release(projectile);
     }
 
     private void Hide(Projectile projectile)
     {
         projectile.gameObject.SetActive(false);
+        projectile.transform.SetParent(transform);
     }
 
     private void DestroyProjectile(Projectile projectile)
