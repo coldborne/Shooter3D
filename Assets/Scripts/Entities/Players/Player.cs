@@ -7,8 +7,8 @@ public class Player : MonoBehaviour, IDamagable
 {
     [SerializeField] private InputReader _inputReader;
 
-    [SerializeField] private int MinHealth = 0;
-    [SerializeField] private int MaxHealth = 100;
+    [SerializeField] private int _minHealth = 0;
+    [SerializeField] private int _maxHealth = 100;
     [SerializeField] private float _lookSensitivity = 0.15f;
 
     private Mover _mover;
@@ -20,7 +20,7 @@ public class Player : MonoBehaviour, IDamagable
 
     private void Awake()
     {
-        _health = new Health(MinHealth, MaxHealth);
+        _health = new Health(_minHealth, _maxHealth);
         _mover = GetComponent<Mover>();
         _rotator = GetComponent<Rotator>();
     }
