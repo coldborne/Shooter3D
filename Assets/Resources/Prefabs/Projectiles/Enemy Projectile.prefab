@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5230153580576878497, guid: f76e25e201682420ba39a1896cf0d595, type: 3}
+      propertyPath: _damage
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 6771369536442137515, guid: f76e25e201682420ba39a1896cf0d595, type: 3}
       propertyPath: m_Name
       value: Enemy Projectile
