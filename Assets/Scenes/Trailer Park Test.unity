@@ -5094,7 +5094,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6174e32cbf9a0483f84d217b5d9baecf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
-  _speed: 10
+  _speed: 50
   _inputReader: {fileID: 227958185}
   _projectileSpawner: {fileID: 383667636}
 --- !u!1 &390095068
@@ -34263,6 +34263,7 @@ PrefabInstance:
       objectReference: {fileID: 227958185}
     m_RemovedComponents:
     - {fileID: 6760372453053444396, guid: da28d9cc8b6de4cce89f977fd15da87f, type: 3}
+    - {fileID: 8122270898651630803, guid: da28d9cc8b6de4cce89f977fd15da87f, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1461732476283233334, guid: da28d9cc8b6de4cce89f977fd15da87f, type: 3}
